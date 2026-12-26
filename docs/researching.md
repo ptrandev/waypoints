@@ -1,7 +1,7 @@
 # researching.md: what to research, and when to stop
 
-On one four-day trip I used about 20 of the 499 places I'd collected. The best finds came from
-wandering, so I cap the research. Ask the travelers first, then fill one area at a time up to its cap.
+One four-day trip used about 20 of the 499 places collected for it. The best finds came from
+wandering, so the research has a cap. Ask the travelers first, then fill one area at a time up to its cap.
 For where to save what you find, see [writing.md](writing.md).
 
 ## Ask first, then work toward a plan

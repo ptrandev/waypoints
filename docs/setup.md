@@ -1,6 +1,6 @@
 # setup.md: install Waypoints
 
-I plan trips by chatting with a coding agent and use the web app to see the plan. Start on your computer in
+You plan trips by chatting with a coding agent and use the web app to see the plan. Start on your computer in
 part 1, then follow part 2 to open the app on your phone from anywhere. Your agent can handle both parts
 except the steps marked **You**.
 
