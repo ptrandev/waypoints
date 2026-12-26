@@ -8,7 +8,7 @@ This file holds the reason behind each day. The stops and times are in [SCHEDULE
 
 **Anchor:** Convento do Carmo, because the open nave is a memorable start and needs little energy.
 
-The day starts at the airport and drops the bags first. The walk then runs from the river arch up to Chiado. It ends downhill at the food hall.
+The day starts at the airport and drops the bags first. The walk then runs from the river arch up to Chiado, with a record shop on the way for Sam. It ends downhill at the food hall.
 
 ## Sat May 15: Alfama
 

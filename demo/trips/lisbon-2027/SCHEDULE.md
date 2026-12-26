@@ -12,10 +12,11 @@ Arrive, then Baixa and Chiado.
 | --- | --- | --- | --- | --- |
 | 1 | 10:00 | Lisbon Airport (Humberto Delgado) | Land and buy transit cards | [Transit to 2](https://www.google.com/maps/dir/?api=1&origin=Lisbon%20Airport%20%28Humberto%20Delgado%29%2C%20Alameda%20das%20Comunidades%20Portuguesas&destination=Demo%20Guesthouse%2C%20Pra%C3%A7a%20da%20Figueira%2C%20Lisboa&travelmode=transit). Metro red line, then green line to Rossio, unverified |
 | 2 | 11:00 | Demo Guesthouse | Drop the bags | [Walk to 3](https://www.google.com/maps/dir/?api=1&origin=Demo%20Guesthouse%2C%20Pra%C3%A7a%20da%20Figueira%2C%20Lisboa&destination=Arco%20da%20Rua%20Augusta%2C%20Rua%20Augusta%2C%20Lisboa&travelmode=walking). Down Rua Augusta |
-| 3 | 12:00 | Arco da Rua Augusta | Walk Rua Augusta to the river | [Walk to 4](https://www.google.com/maps/dir/?api=1&origin=Arco%20da%20Rua%20Augusta%2C%20Rua%20Augusta%2C%20Lisboa&destination=Convento%20do%20Carmo%2C%20Largo%20do%20Carmo%2C%20Lisboa&travelmode=walking). Uphill to Largo do Carmo |
-| 4 | 14:00 | Convento do Carmo ★ | The open church and the museum | [Walk to 5](https://www.google.com/maps/dir/?api=1&origin=Convento%20do%20Carmo%2C%20Largo%20do%20Carmo%2C%20Lisboa&destination=Livraria%20Bertrand%2C%2073%20Rua%20Garrett%2C%20Lisboa&travelmode=walking). A few minutes down |
-| 5 | 16:00 | Livraria Bertrand | Browse for one book | [Walk to 6](https://www.google.com/maps/dir/?api=1&origin=Livraria%20Bertrand%2C%2073%20Rua%20Garrett%2C%20Lisboa&destination=Time%20Out%20Market%2C%2049%20Pra%C3%A7a%20Dom%20Lu%C3%ADs%20I%2C%20Lisboa&travelmode=walking). Downhill to the river |
-| 6 | 18:30 | Time Out Market | Early dinner, one stall each |  |
+| 3 | 12:00 | Arco da Rua Augusta | Walk Rua Augusta to the river | [Walk to 4](https://www.google.com/maps/dir/?api=1&origin=Arco%20da%20Rua%20Augusta%2C%20Rua%20Augusta%2C%20Lisboa&destination=Louie%20Louie%2C%203%20Escadinhas%20do%20Santo%20Esp%C3%ADrito%20da%20Pedreira%2C%20Lisboa&travelmode=walking). Up into Chiado |
+| 4 | 13:15 | Louie Louie | A quick dig through the crates | [Walk to 5](https://www.google.com/maps/dir/?api=1&origin=Louie%20Louie%2C%203%20Escadinhas%20do%20Santo%20Esp%C3%ADrito%20da%20Pedreira%2C%20Lisboa&destination=Convento%20do%20Carmo%2C%20Largo%20do%20Carmo%2C%20Lisboa&travelmode=walking). Uphill to Largo do Carmo |
+| 5 | 14:00 | Convento do Carmo ★ | The open church and the museum | [Walk to 6](https://www.google.com/maps/dir/?api=1&origin=Convento%20do%20Carmo%2C%20Largo%20do%20Carmo%2C%20Lisboa&destination=Livraria%20Bertrand%2C%2073%20Rua%20Garrett%2C%20Lisboa&travelmode=walking). A few minutes down |
+| 6 | 16:00 | Livraria Bertrand | Browse for one book | [Walk to 7](https://www.google.com/maps/dir/?api=1&origin=Livraria%20Bertrand%2C%2073%20Rua%20Garrett%2C%20Lisboa&destination=Time%20Out%20Market%2C%2049%20Pra%C3%A7a%20Dom%20Lu%C3%ADs%20I%2C%20Lisboa&travelmode=walking). Downhill to the river |
+| 7 | 18:30 | Time Out Market | Early dinner, one stall each |  |
 
 ## Sat May 15
 

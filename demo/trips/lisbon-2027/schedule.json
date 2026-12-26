@@ -32,6 +32,11 @@
           "what": "Walk Rua Augusta to the river"
         },
         {
+          "time": "13:15",
+          "ref": "lis-louie-louie",
+          "what": "A quick dig through the crates"
+        },
+        {
           "time": "14:00",
           "ref": "lis-carmo",
           "what": "The open church and the museum"
@@ -70,7 +75,7 @@
             2,
             3
           ],
-          "note": "Uphill to Largo do Carmo"
+          "note": "Up into Chiado"
         },
         {
           "mode": "walk",
@@ -78,13 +83,21 @@
             3,
             4
           ],
-          "note": "A few minutes down"
+          "note": "Uphill to Largo do Carmo"
         },
         {
           "mode": "walk",
           "stops": [
             4,
             5
+          ],
+          "note": "A few minutes down"
+        },
+        {
+          "mode": "walk",
+          "stops": [
+            5,
+            6
           ],
           "note": "Downhill to the river"
         }
