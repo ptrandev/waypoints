@@ -5,7 +5,7 @@ description: Record what happened on a trip while it is fresh, so the next one s
 
 # Debrief a trip
 
-Run every command from the top of the planner: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
+Run every command from the top of the Waypoints repo: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
 The job ends when each planned stop has a verdict, and when each lesson is in the file that the next trip reads.
 
 **During the trip**, one message can hold one verdict, such as "the market was great". Record it with step 2, save, and

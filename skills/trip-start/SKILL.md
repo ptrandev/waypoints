@@ -5,7 +5,7 @@ description: Start a new trip. Creates it, asks each traveler the questions, pro
 
 # Start a trip
 
-Run every command from the top of the planner: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
+Run every command from the top of the Waypoints repo: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
 Read `docs/researching.md` too. The job ends with a trip that opens in the app, with areas that the user
 confirmed.
 

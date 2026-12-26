@@ -8,10 +8,10 @@ adds to the log after each trip. A rule for one trip belongs in that trip's own 
 | Question | Your rule |
 | --- | --- |
 | What leads the day | Not answered yet |
-| How many fixed things a day | Not answered yet. The planner uses one or two |
-| How much open time | Not answered yet. The planner leaves half of each day open |
-| How you like to get around | Not answered yet. The planner takes public transit before a taxi |
-| Which meals to plan | Not answered yet. The planner leaves meals open |
+| How many fixed things a day | Not answered yet. Waypoints uses one or two |
+| How much open time | Not answered yet. Waypoints leaves half of each day open |
+| How you like to get around | Not answered yet. Waypoints takes public transit before a taxi |
+| Which meals to plan | Not answered yet. Waypoints leaves meals open |
 
 ## Rules for a place
 

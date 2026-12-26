@@ -1,6 +1,6 @@
 {
-  "name": "Trip planner",
-  "short_name": "Trips",
+  "name": "Waypoints",
+  "short_name": "Waypoints",
   "start_url": "./?view=go",
   "scope": "./",
   "display": "standalone",

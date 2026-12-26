@@ -44,7 +44,7 @@ from tripdata import Trip, TripError, day_title, setting
 ROOT = Path(__file__).resolve().parent.parent
 BROWSERS = ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
             "google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
-USER_AGENT = "trip-planner-day-cards/1.0 (one map picture per travel day)"
+USER_AGENT = "waypoints-day-cards/1.0 (one map picture per travel day)"
 CACHE = Path(tempfile.gettempdir()) / "day-cards-cache"
 
 W, H = 430, 932
@@ -638,7 +638,7 @@ def write_readme(cards, trip_id, days):
         "# Day cards",
         "",
         "This folder holds one phone image for each day of the trip. Save the images to the camera "
-        "roll as a backup for the Go view in the planner app.",
+        "roll as a backup for the Go view in Waypoints.",
         "",
         "## Bottom line",
         "",

@@ -1,7 +1,8 @@
-# setup.md: install the planner
+# setup.md: install Waypoints
 
-This guide has two parts. Part 1 puts the planner on your computer. Part 2 puts the app on a home server, so
-that your phone can open it anywhere. An agent can do the steps for you, except those marked **You**.
+I plan trips by chatting with a coding agent and use the web app to see the plan. Start on your computer in
+part 1, then follow part 2 to open the app on your phone from anywhere. Your agent can handle both parts
+except the steps marked **You**.
 
 ## Contents
 
@@ -16,16 +17,16 @@ that your phone can open it anywhere. An agent can do the steps for you, except 
 | For | You need |
 | --- | --- |
 | Part 1 | Git, Python 3.9 or later, Node 22 or later, and an AI agent such as Claude Code |
-| Part 2 | A machine that stays on, with Docker, and a [Tailscale](https://tailscale.com) account |
-| Map pictures for offline use | Chrome or Chromium. On Linux, ImageMagick too |
+| Part 2 | An always-on machine with Docker and a [Tailscale](https://tailscale.com) account |
+| Offline map pictures | Chrome or Chromium, plus ImageMagick on Linux |
 
 ## Part 1: your computer
 
-### 1. Get the planner
+### 1. Get Waypoints
 
 ```bash
-git clone https://github.com/ptrandev/trip-planner.git ~/trip-planner
-cd ~/trip-planner
+git clone https://github.com/ptrandev/waypoints.git ~/waypoints
+cd ~/waypoints
 git config core.hooksPath hooks
 ```
 
@@ -35,116 +36,114 @@ git config core.hooksPath hooks
 cd web && npm install && npm run dev
 ```
 
-Open `http://localhost:8000`. The demo is a weekend in Lisbon with two invented travelers.
+Open `http://localhost:8000` to see a demo weekend in Lisbon with two fictional travelers.
 
 ### 3. Make your private data folder
 
-Your trips never go into this repo. They go into a folder of their own, and that folder goes into a private
-repository.
+Never put trip data in the Waypoints repo. Back at its root, choose a separate folder in a private repository.
 
-| You want | Do this |
+| Where you want your trip data | What to do |
 | --- | --- |
-| A new private repository | Run `python3 scripts/trip.py init`. It makes `data/`, and this repo ignores it |
-| A folder in a private repository that you have | Run `python3 scripts/trip.py init ~/<repo>/travel` |
-| The data that you already have on another machine | Clone that repository |
+| A new private repository | Run `python3 scripts/trip.py init` to create `data/`, which this repo ignores |
+| A folder in a private repository you already have | Run `python3 scripts/trip.py init ~/<repo>/travel` |
+| A copy of your data from another machine | Clone the private repository |
 
-For the last two rows, copy `.env.example` to `.env`, and set `TRIP_DATA` to the folder.
+If you used an existing repository, copy `.env.example` to `.env` and point `TRIP_DATA` at your data folder.
 
-**You:** make an empty private repository on GitHub, or on any git server. Then connect the new folder:
+**You:** If you picked a new repository, create an empty private one on GitHub or any git server. Check
+that it's private before you run these commands to connect the folder and push.
 
 ```bash
-cd ~/trip-planner/data
+cd ~/waypoints/data
 git init -b main && git add . && git commit -m "Start my trips"
 git remote add origin <the address of your private repository>
 git push -u origin main
 ```
 
-Make sure that the repository is private before you push.
+### 4. Plan your first trip
 
-### 4. Start
-
-Open your agent in `~/trip-planner`, and type `/trip-setup`. It asks who travels, and it fills in the profiles.
-Then type `/trip-start` for your first trip.
+Open your agent in `~/waypoints` and type `/trip-setup` to fill in the travelers' profiles. Then type
+`/trip-start` to plan your first trip.
 
 ## Part 2: a server for your phone
 
-The container shows a read-only copy of your trips. It holds no profile, no booking, and no cut place.
+The container serves a read-only copy of your trips. Profiles, booking records, and cut places stay private.
 
-### 1. Copy part 1 to the server
+### 1. Set up Waypoints and your data on the server
 
-Do steps 1 and 3 of part 1 on the server, and clone your private repository there. Give the server its own
+Follow steps 1 and 3 of part 1 on the server, choosing to clone your private repository. Give the server its own
 [deploy key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys)
-for that repository. Allow write access when an agent on the server changes trips. If not, read access is enough.
+for that repository. Read access is enough unless an agent on the server will also change trips.
 
 ### 2. Start the app
 
 ```bash
-cd ~/trip-planner
+cd ~/waypoints
 python3 scripts/deploy.py start
 ```
 
-The first build takes a few minutes, because it runs every test. The app then answers on
-`http://127.0.0.1:8080`, on that machine only.
+The first build takes a few minutes to run all the tests. Once it's up, open `http://127.0.0.1:8080`
+from the server itself.
 
 ### 3. Give it a private address
 
-A phone keeps a copy for offline use only when the address starts with `https`. Tailscale gives you one, and only
-your own devices can open it.
+Your phone needs an address that starts with `https` to save an offline copy. Tailscale gives you one that
+only your devices can open.
 
-**You:** install Tailscale on the server and on your phone, and sign in on both. Turn on HTTPS certificates in the
-Tailscale admin page. Then run this on the server:
+**You:** Install Tailscale on the server and your phone, then sign in on both. Turn on HTTPS certificates in
+the Tailscale admin page and run this on the server.
 
 ```bash
 tailscale serve --bg 8080
 tailscale serve status
 ```
 
-The status shows the address. Put it in `.env` as `TRIP_APP_URL`, so that the agent's links open on your phone.
+Set `TRIP_APP_URL` in `.env` to the address from the status output so your agent's links open on your phone.
 
 Do not use `tailscale funnel`. It puts the app on the public internet, and the app has no sign-in of its own.
 
 ### 4. Let another traveler in
 
-**You:** [share the server](https://tailscale.com/kb/1084/sharing) with that person in the Tailscale admin page.
-They need the Tailscale app and a free account. A share shows them every port of that machine, so
-limit it to port 443 in your Tailscale access rules.
+**You:** [Share the server](https://tailscale.com/kb/1084/sharing) from the Tailscale admin page. The other traveler
+needs the Tailscale app and a free account. Sharing gives them access to every port, so limit access to port 443
+in your Tailscale access rules.
 
 ### 5. Get changes from your other machines
 
-When you save from your computer, the server must fetch it. Add this line with `crontab -e`:
+Add this line with `crontab -e` so the server picks up changes you save from your computer.
 
 ```
-*/5 * * * * cd $HOME/trip-planner && python3 scripts/sync.py update >> /tmp/trip-planner-sync.log 2>&1
+*/5 * * * * cd $HOME/waypoints && python3 scripts/sync.py update >> /tmp/waypoints-sync.log 2>&1
 ```
 
 ### 6. Put it on the home screen
 
-Open the address on the phone. On an iPhone, tap Share, then Add to Home Screen. On Android, open the menu, then
-tap Install app. Open it one time with a signal, and it opens later without one.
+Open the address on your phone. On iPhone, tap Share and then Add to Home Screen. On Android, open the menu
+and tap Install app. Open the app once while you're online so it'll work offline later.
 
 ### 7. Test it
 
-1. Run `python3 scripts/deploy.py status`. It must say that the app answers.
-2. Open the app on the phone, away from your home Wi-Fi.
-3. Turn on flight mode, and open the app again. It must show the plan.
+1. Run `python3 scripts/deploy.py status` and check that it says the app answers.
+2. Open the app on your phone away from your home Wi-Fi.
+3. Turn on flight mode, then reopen the app and check that you can still see the plan.
 
 ## Keep it running
 
 | Job | Command |
 | --- | --- |
 | Update the app | `python3 scripts/deploy.py update` |
-| Go back to the app before that update | `python3 scripts/deploy.py rollback` |
-| Go back to the plan that the phones showed before | `python3 scripts/sync.py undo` |
-| See what is up, and what is not saved | `python3 scripts/deploy.py status` |
+| Restore the previous app version | `python3 scripts/deploy.py rollback` |
+| Restore the previous plan on the phones | `python3 scripts/sync.py undo` |
+| Check if the app is up and see unsaved changes | `python3 scripts/deploy.py status` |
 
-An update builds the new version and tests it first. If it does not work, the old version stays.
+An update builds and tests the new version first. If the update fails, you stay on the old version.
 
 ## When something is wrong
 
 | Problem | Do this |
 | --- | --- |
-| The phone shows an old plan | Run `python3 scripts/sync.py update` on the server, and read what it prints |
+| The phone shows an old plan | Run `python3 scripts/sync.py update` on the server and read the output |
 | "The trip files have a problem" | Run `python3 scripts/trip.py check`. The phones keep the last good copy |
-| "Both writers changed" the same file | Open the data folder, and run `git pull`. Choose the right lines, and commit |
-| The app does not answer | Run `docker compose logs`, then `python3 scripts/deploy.py rollback` |
-| The app does not open without a signal | The address must start with `https`. Open it one time with a signal |
+| "Both writers changed" the same file | Run `git pull` in the data folder. Choose the right lines and commit |
+| The app doesn't answer | Run `docker compose logs`, then `python3 scripts/deploy.py rollback` |
+| The app won't open offline | Check that the address starts with `https` and open it once while you're online |

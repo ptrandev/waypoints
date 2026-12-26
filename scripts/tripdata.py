@@ -221,4 +221,4 @@ def _amap_url(chain, mode):
     url = f"https://uri.amap.com/navigation?from={point(chain[0])}&to={point(chain[-1])}"
     if len(chain) > 2:
         url += "&via=" + "%7C".join(point(s) for s in chain[1:-1])
-    return f"{url}&mode={travel}&src=tripplanner&coordinate=wgs84&callnative=1"
+    return f"{url}&mode={travel}&src=waypoints&coordinate=wgs84&callnative=1"

@@ -1,5 +1,5 @@
 {
-  "_about": "The one place that holds the day-by-day plan. The schema is in docs/trip-files.md in the planner.",
+  "_about": "The one place that holds the day-by-day plan. The schema is in docs/trip-files.md in the Waypoints repo.",
   "accent": null,
   "extraStops": {},
   "days": []

@@ -5,7 +5,7 @@ description: Set up, update, or fix the trip app on a server. Use for "set up th
 
 # Look after the app on a server
 
-Run every command from the top of the planner: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
+Run every command from the top of the Waypoints repo: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
 The app runs in one container, and it only reads. `docs/setup.md` holds the steps, and `docs/openclaw.md` connects
 the chat app.
 

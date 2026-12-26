@@ -5,7 +5,7 @@ description: Confirm hours, prices, bookings, and closures before a trip. Use fo
 
 # Check a trip before departure
 
-Run every command from the top of the planner: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
+Run every command from the top of the Waypoints repo: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
 The refresh rules are in `docs/researching.md`. The job ends when nothing planned rests on a guess.
 
 1. **Get the list:** `python3 scripts/sync.py pull`, then `python3 scripts/trip.py due <trip>`. It prints each planned

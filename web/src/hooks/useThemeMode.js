@@ -3,7 +3,7 @@
 
 import { useCallback, useState } from 'react';
 
-const KEY = 'tripPlanner:themeMode';
+const KEY = 'waypoints:themeMode';
 export const THEME_MODES = ['light', 'dark', 'system'];
 
 export function useThemeMode() {

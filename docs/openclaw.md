@@ -1,39 +1,35 @@
 # openclaw.md: plan from a chat app
 
-This guide connects the planner to [OpenClaw](https://docs.openclaw.ai), an agent that runs on your own
-server and answers in a chat app such as Telegram. An OpenClaw agent can follow it alone. The person does
-only the steps marked **You**.
+If you'd like to plan from a chat app like Telegram, you can run [OpenClaw](https://docs.openclaw.ai) on
+your own server. You can hand this guide to OpenClaw and take over for the steps marked **You**.
 
 ## Before you start
 
-| Need | Check |
-| --- | --- |
-| OpenClaw runs, and answers in your chat app | `openclaw --version` |
-| Python 3.9 or later, and git | `python3 --version`, `git --version` |
-| The planner and your data folder are on the same machine | [setup.md](setup.md), steps 1 to 3 |
+Run `openclaw --version` and make sure OpenClaw answers in your chat app. Run `python3 --version` and
+`git --version` to check you have Python 3.9 or later and git. Set up Waypoints and its data folder on
+the same machine by following steps 1 to 3 of part 1 in [setup.md](setup.md).
 
-**Run OpenClaw in a virtual machine or a container.** It reads web pages, and it can run commands. Do not give
-it the Docker socket of a server that runs other things, because that gives it control of the whole server.
+Run OpenClaw in a virtual machine or container because it can read web pages and run commands. Keep it away
+from the Docker socket on a server that runs other things. That socket gives it control of the whole server.
 
 ## 1. Give OpenClaw the skills
 
-OpenClaw reads extra skill folders from `skills.load.extraDirs`. A new value replaces the whole list, so read
-the list first, and keep what is there.
+OpenClaw reads extra skill folders from `skills.load.extraDirs`. Changing that setting replaces the whole
+list, so check what's there and keep those entries when you add the Waypoints skills.
 
 ```bash
 openclaw config get skills.load.extraDirs
 openclaw config patch --stdin <<'JSON'
-{ skills: { load: { extraDirs: ["<what was there>", "~/trip-planner/skills"] } } }
+{ skills: { load: { extraDirs: ["<what was there>", "~/waypoints/skills"] } } }
 JSON
 openclaw skills list | grep trip-
 ```
 
-The list must show eight `trip-` skills. If it does not, restart the gateway with
-`openclaw gateway restart`, and look again.
+You should see eight `trip-` skills. If any are missing, run `openclaw gateway restart` and check again.
 
-## 2. Say who can talk to it
+## 2. Choose who can use the bot
 
-**You:** find your own Telegram user id. Then allow only the people that you trust.
+**You:** Find your Telegram user ID and allow only people you trust.
 
 ```bash
 openclaw config patch --stdin <<'JSON'
@@ -41,35 +37,32 @@ openclaw config patch --stdin <<'JSON'
 JSON
 ```
 
-Everyone on that list can change your trips and read your profiles. A person who only looks at the plan needs
-the app, not the bot. Bot chats are not end-to-end encrypted, so keep ticket numbers and passport numbers out
-of them.
+Anyone on that list can change your trips and read your profiles. If someone only needs to see the plan,
+give them access through the app. Keep ticket and passport numbers out of bot chats because they're not
+end-to-end encrypted.
 
-## 3. Say what it can do alone
+## 3. Decide when OpenClaw should ask you first
 
-Add your choice to `<data>/AGENTS.md`. For example:
-
-| Rule | Why |
-| --- | --- |
-| Save and publish a change to a trip without asking | We are often on the street |
-| Ask before a change to the planner's code | A mistake there breaks the app |
+Write your rules in `<data>/AGENTS.md`. If you often change plans while you're out, you might let OpenClaw
+save and publish trip changes without asking. You can still have it ask before changing code in the
+Waypoints repo, where a mistake can break the app.
 
 ## 4. Send the morning plan
 
-The first job runs each hour, and uses no AI model. It stays silent until 07:00 at the destination. On a travel day it
-sends the plan. At 14, 7, and 2 days before a trip, it sends what is still open.
+The job runs every hour without calling an AI model. You'll get the plan at 07:00 local time on travel days.
+At 14, 7, and 2 days before a trip, you'll get a reminder at that hour about what's still open.
 
 ```bash
 openclaw cron add --name "trip morning plan" --cron "0 * * * *" --tz "UTC" --session isolated \
-  --command-argv '["python3","scripts/trip.py","brief","--hour","7"]' --command-cwd "$HOME/trip-planner" \
+  --command-argv '["python3","scripts/trip.py","brief","--hour","7"]' --command-cwd "$HOME/waypoints" \
   --announce --channel telegram --to "<your chat id>"
 ```
 
-A destination with a half-hour time zone, such as India, gets the message at 07:30.
+If your destination has a half-hour time zone, as India does, you'll get the message at 07:30.
 
 ## 5. Try it
 
-Send these messages, one at a time. Each one must give a sensible answer.
+Send these one at a time and make sure each reply makes sense.
 
 1. "Which trips do I have?"
 2. "Show me the plan for the first day."
@@ -79,7 +72,7 @@ Send these messages, one at a time. Each one must give a sensible answer.
 
 | Problem | Do this |
 | --- | --- |
-| It does not know the skills | Run `openclaw skills list`. Then read step 1 again |
-| It says that you have no trips | `TRIP_DATA` is missing from `~/trip-planner/.env` |
-| No morning message | Run the command from step 4 by hand, and leave out `--hour 7` |
-| It cannot push | The key for your private repository can only read. See [setup.md](setup.md) |
+| The skills are missing | Run `openclaw skills list` and revisit step 1 |
+| OpenClaw says you have no trips | Check for a missing `TRIP_DATA` in `~/waypoints/.env` |
+| No morning message | Run the Python command from step 4 by hand without `--hour 7` |
+| OpenClaw can't push | Check if the key for your private repository has read-only access. See [setup.md](setup.md) |

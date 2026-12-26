@@ -19,7 +19,7 @@ function amapPoint(place) {
 const DIRECTIONS = {
   amap: (place, mode) =>
     `https://uri.amap.com/navigation?to=${amapPoint(place)}&mode=${AMAP_MODES[mode] ?? 'walk'}`
-    + '&src=tripplanner&coordinate=wgs84&callnative=1',
+    + '&src=waypoints&coordinate=wgs84&callnative=1',
   apple: (place, mode) =>
     `https://maps.apple.com/?daddr=${place.lat},${place.lng}&dirflg=${{ taxi: 'd', transit: 'r' }[mode] ?? 'w'}`,
   google: (place, mode, city) =>

@@ -1,6 +1,6 @@
 # AGENTS.md: how to plan trips with this repo
 
-This repo is a trip planning kit for an AI agent, such as OpenClaw or Claude Code. It holds the rules,
+Waypoints is a trip planning kit for an AI agent, such as OpenClaw or Claude Code. This repo holds the rules,
 the skills, the scripts, and the app. The traveler's own data lives in a separate private folder. Read
 this file before you plan, change, or answer anything about a trip.
 

@@ -1,6 +1,6 @@
 # <Trip>
 
-This folder holds one trip. `docs/trip-files.md` in the planner explains every file and key.
+This folder holds one trip. `docs/trip-files.md` in the Waypoints repo explains every file and key.
 
 | File | What it holds |
 | --- | --- |

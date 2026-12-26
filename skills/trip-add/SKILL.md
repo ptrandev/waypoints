@@ -5,7 +5,7 @@ description: Check one place and add it to a trip, from a name, a link, or a pho
 
 # Add or check a place
 
-Run every command from the top of the planner: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
+Run every command from the top of the Waypoints repo: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
 Read `docs/browsing.md` before you open a page. The job ends when the place is in the trip with a source, or
 when the user knows why it is not.
 

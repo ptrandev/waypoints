@@ -26,7 +26,7 @@ coordinate conventions. Trip facts live in `trips/<id>/`.
 
 ## Blocked sites
 
-Sites that block everywhere are in `docs/browsing.md` in the planner. List only the region's own blocks.
+Sites that block everywhere are in `docs/browsing.md` in the Waypoints repo. List only the region's own blocks.
 
 | Site | Block type |
 | --- | --- |

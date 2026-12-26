@@ -1,7 +1,7 @@
 # The app and its small server. Your trips are not in the image: compose.yaml mounts the published
 # copy, read-only. A change to a trip needs no new build.
 FROM node:24-alpine AS build
-WORKDIR /planner
+WORKDIR /waypoints
 # One test runs scripts/trip.py, so the tests need Python.
 RUN apk add --no-cache python3 tzdata
 COPY web/package.json web/package-lock.json web/
@@ -14,7 +14,7 @@ RUN cd web && npm test && npm run build
 
 FROM node:24-alpine
 WORKDIR /app
-COPY --from=build /planner/web/dist web/dist
+COPY --from=build /waypoints/web/dist web/dist
 COPY web/package.json web/package.json
 COPY web/server web/server
 USER node

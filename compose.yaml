@@ -1,9 +1,9 @@
 # scripts/deploy.py builds the image and starts this. The settings come from .env.
-name: trip-planner
+name: waypoints
 services:
   app:
-    image: trip-planner:current
-    container_name: trip-planner
+    image: waypoints:current
+    container_name: waypoints
     restart: unless-stopped
     # Only this machine can reach the port. Tailscale, or another proxy, gives it an address with a
     # sign-in. See docs/setup.md.

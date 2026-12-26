@@ -1,56 +1,55 @@
 # writing.md: how to write a note, and where to put it
 
-A person reads these notes on a phone, on the street, in front of the place. This guide holds the rules for
-every markdown file in your data folder. `python3 scripts/lint-notes.py` is the test for them.
+Write for someone who's standing outside the place and reading on a phone. These rules apply
+to every Markdown file in your data folder. To check your work, run `python3 scripts/lint-notes.py`.
 
 ## Where a note goes
 
-Research goes to `trips/<id>/research/<city>/<category>/`. **The category is the one that the place carries in
-`places.json`**, so the folder matches the filter in the app. The list is in
-[trip-files.md](trip-files.md#category-icons). Use `shopping` only when no other category fits.
+Put research in `trips/<id>/research/<city>/<category>/`. Use the place's category from `places.json`
+so the folder matches the app's filter. Use `shopping` only when no other category fits.
+For the category list, see [trip-files.md](trip-files.md#category-icons).
 
-A fact about a person goes in `profile/`, and a fact about a region goes in `regions/<region>/`. Link to it. Do not
-copy it.
+Put facts about people in `profile/` and facts about a region in `regions/<region>/`.
+Link to the fact wherever you need it and keep the text in one place.
 
-A subject starts as one file. Make it a folder when it holds a second kind of table, or when its prose passes 900
-words. Then split it by the reader's job:
+Start with one file per subject. Make it a folder if you add a second kind of table or go over
+900 words of prose. Split the files by what the reader needs to do.
 
-| File | The reader wants to |
+| File | What goes in it |
 | --- | --- |
-| `README.md` | **Decide.** The shortlist, and which file answers what. Every folder has one |
-| `shops.md`, `places.md` | **Look up.** One row per place |
-| A named topic, such as `sizing.md` | **Understand.** What holds for every place |
-| `closed.md` | **Rule out.** Closed or rejected places, one line each, with the reason |
+| `README.md` | The shortlist and which file answers each question. Every folder has one |
+| `shops.md`, `places.md` | A lookup table with one row per place |
+| A named topic, such as `sizing.md` | What the reader needs to know about all the places |
+| `closed.md` | Closed or rejected places, one line each with the reason |
 
-Name a file for its subject, never for its date or its order. A later pass edits the same file. It never opens
-`food-more.md` beside `food.md`.
+Name files for their subject and keep dates and sequence out of the name. Edit the same file on
+later passes. If you have `food.md`, never open a second file named `food-more.md`.
 
-## The shape of a note
+## Put the answer first
 
-1. **Open with the answer.** A note opens with `## Bottom line`: 3 to 5 bullets, 25 words or fewer each. Every other
-   file opens with one paragraph that says what it holds.
-2. **Put facts in tables.** Prose only supports them.
-3. **Mark each fact** that can change: `confirmed May 2, 2027`, `unverified`, or `sources conflict`.
-4. **End with the sources.** Give the address of each page.
+1. Open a note with `## Bottom line` and give the answer in 3 to 5 bullets of up to 25 words each.
+   For every other file, open with one paragraph that says what's inside.
+2. Put the facts in tables and use prose only to support them.
+3. Mark each fact that can change with `confirmed May 2, 2027`, `unverified`, or `sources conflict`.
+4. End with the sources and give the address of each page.
 
-## Words
+## Keep sentences short
 
-1. One idea per sentence, in 25 words or fewer.
-2. Use the common word: "use", not "utilize". Use "but", not "however".
-3. Explain a term the first time, in under ten words.
-4. Write two sentences, not one with a semicolon.
-5. Leave out filler, and leave out the story of the search.
+Keep each sentence to one idea and 25 words or fewer. Use "use" and "but" in place of "utilize" and
+"however". Explain a term the first time it comes up, in fewer than ten words.
 
-An open question goes in a list at the end. When you get the answer, move it into the note, and delete the question.
+If you're reaching for a semicolon, write two sentences. Cut filler and leave out the story of the search.
 
-## Length
+Put open questions in a list at the end. Once you have an answer, move it into the note and delete the question.
 
-The limits count prose only, so a long table never forces a split.
+## How long a file can be
+
+Use the prose count when you decide whether to split a file. A long table never forces a split.
 
 | File | Prose | In total |
 | --- | --- | --- |
 | A research or prep note | 900 words | 3,000 words |
 | Any other file | 1,400 words | 4,000 words |
 
-Never delete a fact to meet a limit. After you move facts between files, run
-`python3 scripts/check-fact-loss.py <commit>`. It lists each address, price, and name that is gone.
+Never delete a fact to meet a limit. If you move facts between files, run
+`python3 scripts/check-fact-loss.py <commit>` to see each address, price, and name that went missing.

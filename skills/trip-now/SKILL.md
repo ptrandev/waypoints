@@ -5,7 +5,7 @@ description: Answer a traveler on the street - what is next, how to get there, w
 
 # Help on the street
 
-Run every command from the top of the planner: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
+Run every command from the top of the Waypoints repo: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
 The reader stands on a pavement with one hand free. Answer in five short lines or fewer.
 
 1. **Read the moment:** `python3 scripts/trip.py now`. It knows the time at the destination. It prints the next stop,

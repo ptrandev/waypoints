@@ -21,7 +21,7 @@ import sync
 import tripdata
 from tripdata import ROOT, TripError
 
-IMAGE = "trip-planner"
+IMAGE = "waypoints"
 HEALTHY_WITHIN_S = 60
 
 

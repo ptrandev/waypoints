@@ -1,7 +1,7 @@
 # Preferences — <Trip>
 
 This file holds each traveler's answers to the questionnaire, which comes before any research. The
-answers set the areas, the categories, and the filters. See `docs/researching.md` in the planner.
+answers set the areas, the categories, and the filters. See `docs/researching.md` in the Waypoints repo.
 The rules for every trip live in [../../../profile/preferences.md](../../../profile/preferences.md).
 
 ## The questions

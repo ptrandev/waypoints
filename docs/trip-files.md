@@ -1,19 +1,19 @@
 # trip-files.md: every trip file and key
 
-Each trip is one folder in `<data>/trips/`, named by its id. The app and the scripts read these files, and
-nothing else stores a trip. Read this guide before you edit one by hand.
+If you're editing a trip by hand, look in `<data>/trips/` for the folder named after its id.
+That folder is the only place the trip is stored. The app and scripts read its files.
 
-| File | What it owns | Who edits it |
+| File | What belongs here | Who edits it |
 | --- | --- | --- |
-| `trip.json` | Dates, region settings, cities, and areas | The agent, at the start of a trip |
-| `schedule.json` | Every day: its stops, times, and legs | The agent, when a plan changes |
-| `places.json` | Every live place: on a day, or a candidate | The agent, and the Keep button |
-| `archive.json` | Every place that was cut, with its full record | The Cut button |
-| `SCHEDULE.md` | A readable copy of `schedule.json` | A script. Never by hand |
-| `ITINERARY.md` | The reasons behind each day | The agent, when a reason changes |
-| `maps/`, `prep/day-cards/` | One map picture and one phone card per day | A script. Never by hand |
+| `trip.json` | Dates, region settings, cities, and areas | The agent when you start a trip |
+| `schedule.json` | Each day's stops, times, and legs | The agent when you change the plan |
+| `places.json` | All live places, both scheduled stops and candidates | The agent or the Keep button |
+| `archive.json` | The full record of every cut place | The Cut button |
+| `SCHEDULE.md` | A readable copy of `schedule.json` | Script only. Never edit by hand |
+| `ITINERARY.md` | Why each day is planned that way | The agent when the reason changes |
+| `maps/`, `prep/day-cards/` | One map picture and one phone card per day | Script only. Never edit by hand |
 
-`trips.json` lists the trip ids, oldest first. The app opens the last one.
+The app opens the last id in `trips.json`, where the ids are listed oldest first.
 
 ## Contents
 
@@ -30,36 +30,36 @@ nothing else stores a trip. Read this guide before you edit one by hand.
 
 | Key | Type | Meaning |
 |---|---|---|
-| `id` | string | Kebab-case trip id. It matches the folder name and the entry in `trips.json`. |
-| `title`, `emoji` | string | What the trip picker shows. |
-| `startDate`, `endDate` | `YYYY-MM-DD` | First and last day of the trip. |
-| `timezone` | string | The time zone at the destination, for example `Europe/Lisbon`. The Go view uses it to find the next stop. |
-| `allergies` | array of text | What the group cannot eat, for example `["shellfish"]`. The app then flags every food place that nobody checked. Leave it empty when there is none. |
-| `hub` | city id | The city that a place belongs to when it names none. |
+| `id` | string | Use a kebab-case id that matches the folder name and the entry in `trips.json`. |
+| `title`, `emoji` | string | The name and icon you see in the trip picker. |
+| `startDate`, `endDate` | `YYYY-MM-DD` | The trip's first and last day. |
+| `timezone` | string | The destination's time zone, such as `Europe/Lisbon`. The Go view uses it to find the next stop. |
+| `allergies` | array of text | List what the group can't eat, such as `["shellfish"]`, so the app can flag every unchecked food place. Leave the list empty if there are no allergies. |
+| `hub` | city id | The default city for a place that doesn't name one. |
 | `currency` | ISO code | For example `EUR` or `JPY`. |
-| `region` | object | Region settings. See below. |
+| `region` | object | Region settings, listed below. |
 | `cities` | array | `id`, `name`, `nameLocal`, `nameRoman`, `center`, `zoom`, and `color`. |
-| `areas` | array | The parts of each city that you walk in half a day: `id`, `name`, `city`, and `center`. |
+| `areas` | array | Parts of a city you can walk in half a day. Each has `id`, `name`, `city`, and `center`. |
 
-A place belongs to the nearest area center within 4 km. No place names its area, so a new area
-needs no edit to any place.
+A place belongs to the nearest area center within 4 km. You can add areas without editing
+places because places don't store their area.
 
 ### `region`
 
 | Key | Type | Meaning |
 |---|---|---|
-| `localName` | object or `null` | Local-script name field. `label` names the field in forms, for example `中文`. `placeholder` is an example value. Set `null` when the region needs no local name. |
-| `romanization` | object or `null` | Romanization field, with the same `label` and `placeholder` keys. For example `Pinyin`. Set `null` when the region needs none. |
-| `navigation` | `amap` \| `google` \| `apple` | Which map provider the app opens for navigation. |
-| `tileLayers` | array | Subset of `osm`, `satellite`, `amap`, in the order the layer control lists them. `osm` is the base layer. |
+| `localName` | object or `null` | For the local-script name, set the form's `label` (like `中文`) and an example in `placeholder`. Use `null` if unneeded. |
+| `romanization` | object or `null` | Set `label` and `placeholder` for romanization, such as `Pinyin`, or use `null` if unneeded. |
+| `navigation` | `amap` \| `google` \| `apple` | The map provider the app opens for directions. |
+| `tileLayers` | array | Pick from `osm`, `satellite`, and `amap` in the order you want in the layer control. The base layer is `osm`. |
 | `transitLabel` | string | Label for the transit field, for example `Metro / 地铁`. |
 | `transitPlaceholder` | string | Example transit value, for example `Line 1 — Tiananmen East`. |
 | `costPlaceholder` | string | Example cost value, for example `¥60 (about €8)`. |
-| `searchLinks` | array | The search links this region supports. Each entry has `key`, `label`, `emoji`, and `url`. See [Links](#links). |
+| `searchLinks` | array | List the searches this region supports. Each entry has `key`, `label`, `emoji`, and `url`. See [Links](#links). |
 
 ## schedule.json
 
-The one place that says which day a stop is on, when, and how you get there.
+This is the only file for what day a stop is on, when, and how you'll get there.
 
 ```json
 {
@@ -85,44 +85,44 @@ The one place that says which day a stop is on, when, and how you get there.
 
 | Key | Rule |
 | --- | --- |
-| `accent` | The color of the day cards. `null` takes the first city color. |
-| `extraStops` | Stops that are not places, such as the airport, keyed by a short id. |
-| `days[].theme` | One line on what the day is. It is the day's title everywhere. |
-| `days[].note` | Optional. One thing to remember on the day. |
-| `days[].stops[]` | In visit order. `ref` is a place id or an `extraStops` key. `what` is one short line. |
-| `days[].stops[].time` | `HH:MM`, or `null` when no time is set. Times go forward through the day. |
-| `days[].legs[]` | `mode` is `walk`, `taxi`, or `transit`. `stops` holds positions in the day, counted from 0. |
+| `accent` | Pick a color for the day cards. Use `null` to take the first city's color. |
+| `extraStops` | Give each stop outside the place list a short id. An airport can go here. |
+| `days[].theme` | Sum up the day in one line. Every view uses it as the day's title. |
+| `days[].note` | Optional. Add one thing to remember that day. |
+| `days[].stops[]` | List stops in visit order. Use a place id or an `extraStops` key for `ref`, and write one short line in `what`. |
+| `days[].stops[].time` | Use `HH:MM`, or `null` if you haven't set a time. Keep times in order through the day. |
+| `days[].legs[]` | Set `mode` to `walk`, `taxi`, or `transit`. In `stops`, use the positions in the day's stop list, starting at 0. |
 
-A leg joins two to five stops that follow each other, because Google Maps on a phone takes at most
-three stops between the ends. An open day has empty `stops` and `legs`.
+Join two to five consecutive stops in each leg. Google Maps on a phone allows up to three stops
+between the ends. For an open day, leave `stops` and `legs` empty.
 
-After an edit, run `python3 scripts/trip.py build <trip>`. It writes `SCHEDULE.md`.
+After you edit the schedule, run `python3 scripts/trip.py build <trip>` to write `SCHEDULE.md`.
 
 ## places.json
 
-An array of live places. Read and change it with `scripts/trip.py`, because the whole file is long.
+Use `scripts/trip.py` to read and edit this array of live places. It's a long file.
 
 | Key | Meaning |
 |---|---|
-| `id` | Required. Kebab-case, and unique across the trip and its archive. It never changes. |
-| `name`, `nameLocal`, `nameRoman` | `name` is required. Fill the others when the region defines them. |
-| `city`, `category` | Required. A city id from `trip.json`, and a category from the [table](#category-icons). |
-| `why` | **Required.** Why this place earns a visit, in 25 words or fewer. |
-| `toOrder` | What to order or buy, in 30 words or fewer. |
-| `booking` | Tickets, reservations, walk-in, phone, and cash-only rules. |
-| `allergy` | The risk for each entry in `allergies`. Start with the level: `None`, `Low`, `Medium`, or `High`. Then say why, and what to ask. |
-| `hours`, `estimatedCost`, `nearestMetro`, `address` | Practical facts, with a date or `unverified`. |
+| `id` | Required. Use a kebab-case id that's unique across the trip and its archive. Never change it. |
+| `name`, `nameLocal`, `nameRoman` | Always fill in `name`. Fill in the other names when the region defines them. |
+| `city`, `category` | Required. Use a city id from `trip.json` and a category from the [table](#category-icons). |
+| `why` | Required. Say why you'd go in 25 words or fewer. |
+| `toOrder` | Say what to order or buy in 30 words or fewer. |
+| `booking` | Cover tickets and reservations, plus any walk-in, phone, or cash-only rules. |
+| `allergy` | For each entry in `allergies`, start with the risk level (`None`, `Low`, `Medium`, or `High`), then say why and what to ask. |
+| `hours`, `estimatedCost`, `nearestMetro`, `address` | Date each fact or mark it `unverified`. |
 | `notes` | Every other fact worth keeping. |
-| `lat`, `lng` | WGS-84. Add `coordNote` when the pin is approximate, and say why. |
-| `research` | The path of the note, relative to the trip's `research/` folder. |
-| `pick` | `keep` when a traveler kept it in the Choose view. |
+| `lat`, `lng` | Use WGS-84. If the pin is approximate, explain why in `coordNote`. |
+| `research` | The note's path relative to the trip's `research/` folder. |
+| `pick` | Use `keep` when a traveler kept the place in the Choose view. |
 | `anchor`, `optional`, `substitutes` | See [Anchors and substitutes](#anchors-and-substitutes). |
 | `visit` | See [Visits](#visits). |
-| `searchTerm` | The search words, when they differ from the name. |
-| `incomplete` | `true` when part of the record was lost. The app shows a warning. |
+| `searchTerm` | Use this when the search words differ from the name. |
+| `incomplete` | Set `true` if part of the record was lost, so the app shows a warning. |
 
-Leave out a key that has no value. `scripts/check-places.py` rejects `day`, `order`, `archived`, and
-`links`, because other files own those facts now.
+Omit keys without values. The schedule and archive hold their own facts and the app builds links,
+so `scripts/check-places.py` rejects `day`, `order`, `archived`, and `links` here.
 
 ```json
 {
@@ -147,20 +147,19 @@ Leave out a key that has no value. `scripts/check-places.py` rejects `day`, `ord
 
 | Field | Rule |
 |---|---|
-| `anchor` | `true` marks a place that the trip must not end without. Ask before you mark one. |
-| `optional` | `true` marks a stop that you may skip on the day. A place is never both. |
-| `substitutes` | An array in fallback order. The first entry is the first place you try. |
-| `substitutes[].id` | Another live place in the same trip. |
-| `substitutes[].when` | The condition that sends you there, in 20 words or fewer. |
+| `anchor` | Set `true` for a place the group must visit before the trip ends. Ask before you mark it. |
+| `optional` | Set `true` for a stop you can skip on the day. Never mark a place as both anchor and optional. |
+| `substitutes` | List fallbacks in an array, in the order you'd try them. |
+| `substitutes[].id` | Use the id of another live place on the same trip. |
+| `substitutes[].when` | Say when to go there in 20 words or fewer. |
 
-An anchor is a yes or a no, not a rank. A rank over many places goes stale on every insert, and
-geography and opening hours plan a day, not a rank.
+An anchor is a yes-or-no choice. A ranking of many places goes stale every time you add one.
+Use geography and opening hours to plan the day.
 
 ## Visits
 
-After a trip, the `visit` field records whether the travelers went to a place, and what they
-thought of it. It is the single source for what the trip taught. A return trip copies it forward
-with the research.
+After the trip, use `visit` as the single record of whether the group went and what they thought.
+Copy it forward with the research for a return trip.
 
 ```json
 {
@@ -171,30 +170,27 @@ with the research.
 
 | Field | Rule |
 |---|---|
-| `visit.verdict` | `again`: go back on the next trip. `fine`: glad we went, no need to repeat. `skip`: not worth it. `missed`: planned, but we did not go. |
-| `visit.date` | `YYYY-MM-DD`. Required, except on a `missed` visit, which carries no date. |
-| `visit.note` | Optional. One line: what to order, what went wrong, or why we missed it. |
+| `visit.verdict` | Use `again` if you'd go back next time or `fine` if you're glad you went once. Use `skip` if it wasn't worth it or `missed` if you planned to go but didn't. |
+| `visit.date` | Always give a date in `YYYY-MM-DD` except for `missed`, which must omit the date. |
+| `visit.note` | Optional. Use one line for what to order, what went wrong, or why you missed it. |
 
-Leave the field out when nobody went and nobody planned to go. A place the travelers found on the
-day gets a new entry in `places.json` with a `visit`.
+Leave the field out if nobody went or planned to go. If you found a place on the day, add it to
+`places.json` with a `visit`.
 
-Two other files read from these verdicts:
-
-- `<data>/regions/<region>/been-there.md` lists the places to go back to and the places to avoid.
-- `<data>/profile/preferences.md` logs the likes and dislikes that hold on any trip.
-
-Run `python3 scripts/check-places.py` after you edit the field.
+Run `python3 scripts/check-places.py` after you edit the field. The verdicts also feed two files.
+`<data>/regions/<region>/been-there.md` lists where to go back and what to avoid.
+`<data>/profile/preferences.md` keeps the likes and dislikes that hold across trips.
 
 ## Links
 
-The app builds every link when it opens, so no file stores one. `region.navigation` picks the map
-app for directions: `amap`, `google`, or `apple`.
+The app builds every link when it opens, so leave finished links out of the files.
+Set `region.navigation` to `amap`, `google`, or `apple` to choose where directions open.
 
-Each search link is a template in `region.searchLinks[].url`:
+Use a template for each search link in `region.searchLinks[].url`.
 
 | Word in the template | What the app puts there |
 | --- | --- |
-| `{query}` | `searchTerm`, or the local name, or the name |
+| `{query}` | The first available of `searchTerm`, the local name, and the name |
 | `{full}` | The name, the address, and the city |
 | Any other word | The value with that key on the city, for example `{dianpingId}` |
 
@@ -221,14 +217,15 @@ Each search link is a template in `region.searchLinks[].url`:
 
 ## Coordinates
 
-Always store WGS-84, because the Leaflet and OpenStreetMap layers use it. Look coordinates up
-with OSM Nominatim:
+Always store WGS-84 because the Leaflet and OpenStreetMap layers use it. Look up the coordinates
+with OSM Nominatim.
 
 ```
 https://nominatim.openstreetmap.org/search?q=PLACE+CITY&format=json
 ```
 
-Nominatim returns WGS-84 directly. Some regional providers do not. For example, Amap and Baidu
-return GCJ-02, shifted by 50 to 500 metres. Never copy coordinates from them without
-converting. If Nominatim cannot resolve an address, find the pin on `openstreetmap.org` and
-read the coordinates there. Region-specific notes live in `<data>/regions/<region>/RESEARCH.md`.
+Nominatim gives you WGS-84 directly. Some regional providers, such as Amap and Baidu, return GCJ-02
+with a shift of 50 to 500 metres. Never copy their coordinates without converting them.
+
+If Nominatim can't find the address, find the pin on `openstreetmap.org` and read the coordinates there.
+For region-specific notes, see `<data>/regions/<region>/RESEARCH.md`.

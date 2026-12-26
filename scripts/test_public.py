@@ -26,7 +26,7 @@ class Guard(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name).resolve() / "planner"
+        self.root = Path(temp.name).resolve() / "waypoints"
         self.root.mkdir()
         git(self.root, "init", "--quiet")
         self.use_data(Path(temp.name).resolve() / "private")

@@ -66,6 +66,6 @@ export function createApp({ app, live }) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const port = Number(process.env.PORT ?? 8080);
   const server = createApp({ app: join(import.meta.dirname, '../dist'), live: process.env.TRIP_LIVE_DIR ?? '/live' });
-  server.listen(port, () => console.log(`The trip planner listens on port ${port}.`));
+  server.listen(port, () => console.log(`Waypoints listens on port ${port}.`));
   process.on('SIGTERM', () => server.close(() => process.exit(0)));
 }

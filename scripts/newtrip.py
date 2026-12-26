@@ -11,26 +11,26 @@ ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
 DATA_README = """# My trips
 
-This folder holds everything private: who travels, what they like, and each trip. The planner reads
-it. Keep it in a private git repository, apart from the planner's own code.
+Waypoints reads your traveler profiles, preferences, and trips from this folder. Keep it in a
+private git repository separate from the code.
 
 | Folder | What it holds |
 | --- | --- |
-| `profile/` | One folder per person, plus `preferences.md` for the rules that hold on every trip |
-| `regions/` | What stays true about a place. The next trip there inherits it |
+| `profile/` | One folder per person, plus `preferences.md` for rules you follow on every trip |
+| `regions/` | Notes about a place that carry over to the next trip there |
 | `trips/` | One folder per trip |
-| `AGENTS.md` | Your own rules for the agent. They win over the planner's rules |
-| `private-words.txt` | Words that must never reach the planner's public repo, one on each line |
+| `AGENTS.md` | The rules your agent follows over the ones in Waypoints |
+| `private-words.txt` | One word or phrase per line to keep out of the public Waypoints repo |
 """
 
-PRIVATE_WORDS = """# One word or phrase on each line. The planner refuses a commit to its public repo that holds one.
-# It already knows the names of your people, trips, places, and hotels.
-# Add the rest: last names, your employer, your street, an event that you go to.
+PRIVATE_WORDS = """# Add one word or phrase per line. Git blocks commits to the public Waypoints repo if it finds a match.
+# The check already uses names and IDs from your travelers, trips, places, and hotels.
+# Add anything else you want to keep private, like your last name, employer, street, or an event you go to.
 """
 
 DATA_AGENTS = """# My rules
 
-These rules win over the rules in the planner's own `AGENTS.md`. Write one rule per line, and say why.
+Write one rule per line and say why it matters. Your agent follows these rules over the ones in the Waypoints repo's `AGENTS.md`.
 
 | Rule | Why |
 | --- | --- |

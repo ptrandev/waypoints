@@ -5,7 +5,7 @@ description: Plan or change one day of a trip. Use for "/trip-day", "plan Saturd
 
 # Plan or change a day
 
-Run every command from the top of the planner: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
+Run every command from the top of the Waypoints repo: the folder two levels above this file. Read `AGENTS.md` there first, when you did not read it in this session.
 `schedule.json` is the only file that holds a day, an order, or a time. `docs/planning.md` has the full rules.
 
 1. **Get the newest data:** `python3 scripts/sync.py pull`.

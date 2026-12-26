@@ -6,7 +6,7 @@ Findings live here, one folder per city. Paths in the `research` field are relat
 
 `<city-id>/<category>/`. **The category is the one the place carries in `places.json`.** That is
 the filter the app shows it under, so the tree and the interface agree. `shopping/` is the fallback for
-what no other category covers. The full list is in `docs/trip-files.md` in the planner.
+what no other category covers. The full list is in `docs/trip-files.md` in the Waypoints repo.
 
 A subject is one file, `<category>/<subject>.md`, until it earns a folder. Any one of three things earns it:
 
@@ -24,9 +24,9 @@ A folder then splits on the reader's job, never on a rank range or a date:
 | `closed.md` | **Graveyard.** Closed, moved or rejected, one line and the reason. |
 
 A later research pass edits the file that owns the subject. It never opens a `-more` or an
-`-adds` file beside it. Read `docs/writing.md` in the planner for the full rules.
+`-adds` file beside it. Read `docs/writing.md` in the Waypoints repo for the full rules.
 
-See `docs/researching.md` in the planner for what to research, how deep, and when to
+See `docs/researching.md` in the Waypoints repo for what to research, how deep, and when to
 look again. See [../RESEARCH.md](../RESEARCH.md) for which source to use for what.
 
 ## Per-place note template
