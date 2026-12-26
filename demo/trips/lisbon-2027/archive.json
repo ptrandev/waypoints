@@ -1,0 +1,22 @@
+[
+  {
+    "id": "lis-oceanario",
+    "name": "Oceanário de Lisboa",
+    "city": "lisbon",
+    "category": "museum",
+    "why": "A large aquarium in Parque das Nações.",
+    "cutReason": "It is far from all three areas, and three days are too short.",
+    "lat": 38.76352,
+    "lng": -9.09372
+  },
+  {
+    "id": "lis-lx-factory",
+    "name": "LX Factory",
+    "city": "lisbon",
+    "category": "shopping",
+    "why": "Shops and cafés in old industrial buildings in Alcântara.",
+    "cutReason": "The stop breaks the walk on the Belém half day.",
+    "lat": 38.7026,
+    "lng": -9.17866
+  }
+]

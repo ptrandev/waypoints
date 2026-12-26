@@ -1,0 +1,266 @@
+[
+  {
+    "id": "lis-guesthouse",
+    "name": "Demo Guesthouse",
+    "city": "lisbon",
+    "category": "accommodation",
+    "why": "An invented place to stay, central to the metro and the tram.",
+    "address": "Praça da Figueira",
+    "coordNote": "The guesthouse is invented. The pin sits on the public square Praça da Figueira.",
+    "notes": "This is demo data. Do not try to book it.",
+    "lat": 38.71372,
+    "lng": -9.13779,
+    "research": "lisbon/accommodation/places.md"
+  },
+  {
+    "id": "lis-arco-rua-augusta",
+    "name": "Arco da Rua Augusta",
+    "city": "lisbon",
+    "category": "history",
+    "why": "The arch between Rua Augusta and the river square, a clear first landmark.",
+    "address": "Rua Augusta",
+    "lat": 38.70844,
+    "lng": -9.13682,
+    "research": "lisbon/history/places.md"
+  },
+  {
+    "id": "lis-carmo",
+    "name": "Convento do Carmo",
+    "city": "lisbon",
+    "category": "history",
+    "why": "A roofless Gothic church, left open after the 1755 earthquake, with a small archaeology museum.",
+    "address": "Largo do Carmo",
+    "anchor": true,
+    "booking": "Tickets at the door, unverified.",
+    "nearestMetro": "Baixa-Chiado, unverified",
+    "substitutes": [
+      {
+        "id": "lis-sao-roque",
+        "when": "the convent is closed or the queue is long"
+      },
+      {
+        "id": "lis-sao-pedro",
+        "when": "you want open air and a view instead"
+      }
+    ],
+    "lat": 38.71201,
+    "lng": -9.14059,
+    "research": "lisbon/history/places.md"
+  },
+  {
+    "id": "lis-bertrand",
+    "name": "Livraria Bertrand",
+    "city": "lisbon",
+    "category": "shopping",
+    "why": "A Chiado bookshop that traces its history to 1732.",
+    "address": "73 Rua Garrett",
+    "toOrder": "A Portuguese book in translation.",
+    "lat": 38.71066,
+    "lng": -9.14115,
+    "research": "lisbon/shopping/places.md"
+  },
+  {
+    "id": "lis-time-out-market",
+    "name": "Time Out Market",
+    "city": "lisbon",
+    "category": "food",
+    "why": "A food hall in the Mercado da Ribeira, where each person picks a different stall.",
+    "address": "49 Praça Dom Luís I",
+    "booking": "Walk in, unverified.",
+    "allergy": "Many stalls sell shellfish. Tell each stall about the shellfish allergy. Ask about shared oil, grills and stock.",
+    "lat": 38.70709,
+    "lng": -9.1459,
+    "research": "lisbon/food/places.md"
+  },
+  {
+    "id": "lis-se",
+    "name": "Sé de Lisboa",
+    "city": "lisbon",
+    "category": "history",
+    "why": "The old cathedral of Lisbon, on the way up into Alfama.",
+    "address": "Largo da Sé",
+    "lat": 38.70982,
+    "lng": -9.1328,
+    "research": "lisbon/history/places.md"
+  },
+  {
+    "id": "lis-santa-luzia",
+    "name": "Miradouro de Santa Luzia",
+    "city": "lisbon",
+    "category": "nature",
+    "why": "A terrace with tile panels and a view over the Alfama roofs to the river.",
+    "address": "Largo de Santa Luzia",
+    "lat": 38.71174,
+    "lng": -9.13013,
+    "research": "lisbon/nature/places.md"
+  },
+  {
+    "id": "lis-castelo",
+    "name": "Castelo de São Jorge",
+    "city": "lisbon",
+    "category": "history",
+    "why": "The hilltop castle, with the widest view of the old city and the river.",
+    "address": "Rua de Santa Cruz do Castelo",
+    "anchor": true,
+    "booking": "Buy tickets online or at the gate, unverified.",
+    "substitutes": [
+      {
+        "id": "lis-senhora-do-monte",
+        "when": "the ticket line is too long"
+      },
+      {
+        "id": "lis-azulejo",
+        "when": "it rains hard"
+      }
+    ],
+    "lat": 38.71393,
+    "lng": -9.13348,
+    "research": "lisbon/history/places.md"
+  },
+  {
+    "id": "lis-panteao",
+    "name": "Panteão Nacional",
+    "city": "lisbon",
+    "category": "history",
+    "why": "A domed church that now holds the tombs of notable Portuguese people.",
+    "address": "Campo de Santa Clara",
+    "notes": "The Feira da Ladra flea market uses the square outside on Tuesdays and Saturdays, unverified.",
+    "lat": 38.71498,
+    "lng": -9.12468,
+    "research": "lisbon/history/places.md"
+  },
+  {
+    "id": "lis-museu-do-fado",
+    "name": "Museu do Fado",
+    "city": "lisbon",
+    "category": "museum",
+    "why": "A compact museum about fado, the song style of Lisbon.",
+    "address": "1 Largo do Chafariz de Dentro",
+    "optional": true,
+    "lat": 38.71103,
+    "lng": -9.12766,
+    "research": "lisbon/museum/places.md"
+  },
+  {
+    "id": "lis-pasteis-de-belem",
+    "name": "Pastéis de Belém",
+    "city": "lisbon",
+    "category": "food",
+    "why": "The long-running bakery for the Belém custard tart, made since 1837.",
+    "address": "84-92 Rua de Belém",
+    "toOrder": "Warm custard tarts with cinnamon.",
+    "booking": "Takeaway line and table service, unverified.",
+    "allergy": "Ask if the kitchen or the savory snacks use shellfish. Ask about shared surfaces.",
+    "lat": 38.69748,
+    "lng": -9.20332,
+    "research": "lisbon/food/places.md"
+  },
+  {
+    "id": "lis-jeronimos",
+    "name": "Mosteiro dos Jerónimos",
+    "city": "lisbon",
+    "category": "history",
+    "why": "A large monastery in the Manueline style, Portuguese late Gothic with sea motifs.",
+    "address": "Praça do Império",
+    "pick": "keep",
+    "booking": "Timed tickets online, unverified.",
+    "coordNote": "Approximate. The map search returned the archaeology museum in the west wing of the monastery.",
+    "lat": 38.69737,
+    "lng": -9.20708,
+    "research": "lisbon/history/places.md"
+  },
+  {
+    "id": "lis-padrao",
+    "name": "Padrão dos Descobrimentos",
+    "city": "lisbon",
+    "category": "history",
+    "why": "A riverside monument to the Portuguese voyages, with a viewing deck on top.",
+    "address": "Avenida de Brasília",
+    "lat": 38.69361,
+    "lng": -9.2057,
+    "research": "lisbon/history/places.md"
+  },
+  {
+    "id": "lis-torre-de-belem",
+    "name": "Torre de Belém",
+    "city": "lisbon",
+    "category": "history",
+    "why": "A 16th century tower at the edge of the Tagus.",
+    "address": "Avenida de Brasília",
+    "optional": true,
+    "booking": "Tickets on site or online, unverified.",
+    "lat": 38.69159,
+    "lng": -9.21593,
+    "research": "lisbon/history/places.md"
+  },
+  {
+    "id": "lis-azulejo",
+    "name": "Museu Nacional do Azulejo",
+    "city": "lisbon",
+    "category": "museum",
+    "why": "The national tile museum, inside the former Madre de Deus convent.",
+    "address": "4 Rua da Madre de Deus",
+    "pick": "keep",
+    "lat": 38.72472,
+    "lng": -9.11391,
+    "research": "lisbon/museum/places.md"
+  },
+  {
+    "id": "lis-louie-louie",
+    "name": "Louie Louie",
+    "city": "lisbon",
+    "category": "vinyl",
+    "why": "A record shop on a stairway in Chiado, for a quick dig through the crates.",
+    "address": "3 Escadinhas do Santo Espírito da Pedreira",
+    "pick": "keep",
+    "toOrder": "Portuguese records.",
+    "lat": 38.71051,
+    "lng": -9.13924,
+    "research": "lisbon/vinyl/places.md"
+  },
+  {
+    "id": "lis-sao-roque",
+    "name": "Igreja de São Roque",
+    "city": "lisbon",
+    "category": "history",
+    "why": "A plain front hides richly decorated side chapels.",
+    "address": "Largo Trindade Coelho",
+    "lat": 38.71362,
+    "lng": -9.14343,
+    "research": "lisbon/history/places.md"
+  },
+  {
+    "id": "lis-sao-pedro",
+    "name": "Miradouro de São Pedro de Alcântara",
+    "city": "lisbon",
+    "category": "nature",
+    "why": "A garden terrace that looks across the Baixa to the castle.",
+    "address": "Rua de São Pedro de Alcântara",
+    "lat": 38.71546,
+    "lng": -9.14404,
+    "research": "lisbon/nature/places.md"
+  },
+  {
+    "id": "lis-senhora-do-monte",
+    "name": "Miradouro da Senhora do Monte",
+    "city": "lisbon",
+    "category": "nature",
+    "why": "A high viewpoint in Graça, with a view back to the castle.",
+    "address": "Rua da Senhora do Monte",
+    "lat": 38.71908,
+    "lng": -9.13291,
+    "research": "lisbon/nature/places.md"
+  },
+  {
+    "id": "lis-manteigaria",
+    "name": "Manteigaria",
+    "city": "lisbon",
+    "category": "food",
+    "why": "A custard tart counter near Chiado, for a second tart to compare with Belém.",
+    "address": "2 Rua do Loreto",
+    "toOrder": "One custard tart and a coffee.",
+    "lat": 38.71076,
+    "lng": -9.14406,
+    "research": "lisbon/food/places.md"
+  }
+]

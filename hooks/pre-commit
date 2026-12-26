@@ -1,0 +1,17 @@
+#!/bin/sh
+# Runs before each commit. Turn it on one time with: git config core.hooksPath hooks
+# The privacy check always runs. The web checks run when a file under web/ changed.
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+python3 scripts/check-public.py || exit 1
+
+if git diff --cached --name-only | grep -q '^web/'; then
+  cd web || exit 1
+  echo "pre-commit: vitest"
+  npm test --silent || exit 1
+  if command -v fallow >/dev/null; then
+    echo "pre-commit: fallow"
+    fallow || exit 1
+  fi
+fi

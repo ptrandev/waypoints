@@ -1,0 +1,20 @@
+# Your private data, and the copy that the phones read. Never commit them here.
+/data
+/data/
+/.live/
+.env
+.env.*
+!.env.example
+
+# Tools and editors
+.DS_Store
+.idea/
+*.swp
+.claude/settings.local.json
+.fallow/
+__pycache__/
+*.pyc
+node_modules/
+npm-debug.log*
+web/dist/
+web/coverage/

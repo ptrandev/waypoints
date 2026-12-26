@@ -1,0 +1,10 @@
+**
+!web
+!scripts
+!templates
+!demo
+web/node_modules
+web/dist
+web/coverage
+**/__pycache__
+**/.DS_Store

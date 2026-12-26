@@ -1,0 +1,68 @@
+{
+  "id": "TRIP-ID",
+  "title": "Trip Title",
+  "emoji": "🧭",
+  "startDate": "YYYY-MM-DD",
+  "endDate": "YYYY-MM-DD",
+  "hub": "city-id",
+  "currency": "XXX",
+  "timezone": "Area/City",
+  "allergies": [],
+  "region": {
+    "localName": {
+      "label": "Local script",
+      "placeholder": "Local name example"
+    },
+    "romanization": {
+      "label": "Romanization",
+      "placeholder": "Romanized name example"
+    },
+    "navigation": "google",
+    "tileLayers": [
+      "osm",
+      "satellite"
+    ],
+    "transitLabel": "Transit",
+    "transitPlaceholder": "Line — Station",
+    "costPlaceholder": "00 pp",
+    "searchLinks": [
+      {
+        "key": "googleMapsSearch",
+        "label": "Google Maps",
+        "emoji": "🗺️",
+        "url": "https://www.google.com/maps/search/?api=1&query={full}"
+      },
+      {
+        "key": "instagramSearch",
+        "label": "Instagram",
+        "emoji": "📷",
+        "url": "https://www.instagram.com/explore/search/keyword/?q={query}"
+      }
+    ]
+  },
+  "cities": [
+    {
+      "id": "city-id",
+      "name": "City Name",
+      "nameLocal": "Local City Name",
+      "nameRoman": "Romanized City Name",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "zoom": 12,
+      "color": "#4a7fcb"
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-id",
+      "name": "Area Name",
+      "city": "city-id",
+      "center": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

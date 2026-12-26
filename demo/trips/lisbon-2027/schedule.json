@@ -1,0 +1,227 @@
+{
+  "accent": null,
+  "extraStops": {
+    "airport": {
+      "name": "Lisbon Airport (Humberto Delgado)",
+      "address": "Alameda das Comunidades Portuguesas",
+      "lat": 38.781,
+      "lng": -9.13186,
+      "emoji": "✈️"
+    }
+  },
+  "days": [
+    {
+      "date": "2027-05-14",
+      "city": "lisbon",
+      "theme": "Arrive, then Baixa and Chiado",
+      "note": "Drop the bags before the walk",
+      "stops": [
+        {
+          "time": "10:00",
+          "ref": "airport",
+          "what": "Land and buy transit cards"
+        },
+        {
+          "time": "11:00",
+          "ref": "lis-guesthouse",
+          "what": "Drop the bags"
+        },
+        {
+          "time": "12:00",
+          "ref": "lis-arco-rua-augusta",
+          "what": "Walk Rua Augusta to the river"
+        },
+        {
+          "time": "14:00",
+          "ref": "lis-carmo",
+          "what": "The open church and the museum"
+        },
+        {
+          "time": "16:00",
+          "ref": "lis-bertrand",
+          "what": "Browse for one book"
+        },
+        {
+          "time": "18:30",
+          "ref": "lis-time-out-market",
+          "what": "Early dinner, one stall each"
+        }
+      ],
+      "legs": [
+        {
+          "mode": "transit",
+          "stops": [
+            0,
+            1
+          ],
+          "note": "Metro red line, then green line to Rossio, unverified"
+        },
+        {
+          "mode": "walk",
+          "stops": [
+            1,
+            2
+          ],
+          "note": "Down Rua Augusta"
+        },
+        {
+          "mode": "walk",
+          "stops": [
+            2,
+            3
+          ],
+          "note": "Uphill to Largo do Carmo"
+        },
+        {
+          "mode": "walk",
+          "stops": [
+            3,
+            4
+          ],
+          "note": "A few minutes down"
+        },
+        {
+          "mode": "walk",
+          "stops": [
+            4,
+            5
+          ],
+          "note": "Downhill to the river"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-15",
+      "city": "lisbon",
+      "theme": "Alfama, up to the castle and down to fado",
+      "note": "Wear shoes with grip, because Alfama is steep",
+      "stops": [
+        {
+          "time": "09:30",
+          "ref": "lis-se",
+          "what": "The cathedral"
+        },
+        {
+          "time": "10:15",
+          "ref": "lis-santa-luzia",
+          "what": "Tiles and rooftops"
+        },
+        {
+          "time": "11:00",
+          "ref": "lis-castelo",
+          "what": "Walls and the view"
+        },
+        {
+          "time": "14:00",
+          "ref": "lis-panteao",
+          "what": "The dome and the flea market square"
+        },
+        {
+          "time": "16:00",
+          "ref": "lis-museu-do-fado",
+          "what": "Fado, if legs allow"
+        }
+      ],
+      "legs": [
+        {
+          "mode": "walk",
+          "stops": [
+            0,
+            1
+          ],
+          "note": "Uphill along the tram line"
+        },
+        {
+          "mode": "walk",
+          "stops": [
+            1,
+            2
+          ],
+          "note": "Up to the castle gate"
+        },
+        {
+          "mode": "walk",
+          "stops": [
+            2,
+            3
+          ],
+          "note": "East through Graça"
+        },
+        {
+          "mode": "walk",
+          "stops": [
+            3,
+            4
+          ],
+          "note": "Downhill into Alfama"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-16",
+      "city": "lisbon",
+      "theme": "Half day in Belém",
+      "stops": [
+        {
+          "time": "08:30",
+          "ref": "lis-guesthouse",
+          "what": "Leave from Praça da Figueira"
+        },
+        {
+          "time": "09:15",
+          "ref": "lis-pasteis-de-belem",
+          "what": "Tarts for breakfast"
+        },
+        {
+          "time": "10:00",
+          "ref": "lis-jeronimos",
+          "what": "The church and cloister"
+        },
+        {
+          "time": "11:45",
+          "ref": "lis-padrao",
+          "what": "The river monument"
+        },
+        {
+          "time": "12:30",
+          "ref": "lis-torre-de-belem",
+          "what": "The tower, if time allows"
+        }
+      ],
+      "legs": [
+        {
+          "mode": "transit",
+          "stops": [
+            0,
+            1
+          ],
+          "note": "Tram 15E to Belém, unverified"
+        },
+        {
+          "mode": "walk",
+          "stops": [
+            1,
+            2
+          ],
+          "note": "West along Rua de Belém"
+        },
+        {
+          "mode": "walk",
+          "stops": [
+            2,
+            3
+          ],
+          "note": "Cross to the river"
+        },
+        {
+          "mode": "walk",
+          "stops": [
+            3,
+            4
+          ],
+          "note": "West along the water"
+        }
+      ]
+    }
+  ]
+}

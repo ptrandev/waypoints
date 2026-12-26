@@ -1,0 +1,82 @@
+{
+  "id": "lisbon-2027",
+  "title": "Lisbon 2027",
+  "emoji": "🇵🇹",
+  "startDate": "2027-05-14",
+  "endDate": "2027-05-16",
+  "hub": "lisbon",
+  "currency": "EUR",
+  "timezone": "Europe/Lisbon",
+  "allergies": [
+    "shellfish"
+  ],
+  "region": {
+    "localName": null,
+    "romanization": null,
+    "navigation": "google",
+    "tileLayers": [
+      "osm",
+      "satellite"
+    ],
+    "transitLabel": "Metro / tram",
+    "transitPlaceholder": "Tram 15E, Praça da Figueira",
+    "costPlaceholder": "€10 pp",
+    "searchLinks": [
+      {
+        "key": "googleMapsSearch",
+        "label": "Google Maps",
+        "emoji": "🗺️",
+        "url": "https://www.google.com/maps/search/?api=1&query={full}"
+      },
+      {
+        "key": "instagramSearch",
+        "label": "Instagram",
+        "emoji": "📷",
+        "url": "https://www.instagram.com/explore/search/keyword/?q={query}"
+      }
+    ]
+  },
+  "cities": [
+    {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "nameLocal": "Lisboa",
+      "nameRoman": "Lisboa",
+      "center": [
+        38.7105,
+        -9.14
+      ],
+      "zoom": 13,
+      "color": "#4a7fcb"
+    }
+  ],
+  "areas": [
+    {
+      "id": "alfama",
+      "name": "Alfama",
+      "city": "lisbon",
+      "center": [
+        38.7125,
+        -9.129
+      ]
+    },
+    {
+      "id": "baixa-chiado",
+      "name": "Baixa and Chiado",
+      "city": "lisbon",
+      "center": [
+        38.7105,
+        -9.14
+      ]
+    },
+    {
+      "id": "belem",
+      "name": "Belém",
+      "city": "lisbon",
+      "center": [
+        38.6965,
+        -9.207
+      ]
+    }
+  ]
+}

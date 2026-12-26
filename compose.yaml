@@ -1,0 +1,14 @@
+# scripts/deploy.py builds the image and starts this. The settings come from .env.
+name: trip-planner
+services:
+  app:
+    image: trip-planner:current
+    container_name: trip-planner
+    restart: unless-stopped
+    # Only this machine can reach the port. Tailscale, or another proxy, gives it an address with a
+    # sign-in. See docs/setup.md.
+    ports: ["127.0.0.1:${TRIP_PORT:-8080}:8080"]
+    volumes: ["${TRIP_LIVE:-./.live}:/live:ro"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

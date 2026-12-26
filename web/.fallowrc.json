@@ -1,0 +1,41 @@
+{
+  // This file is JSONC: fallow reads these comments; generic JSON tools may not.
+  // Run fallow from this directory. The JavaScript project is web/, not the
+  // repository root, which holds the scripts and the guides.
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+
+  // The build copies sw.js into the site by name, and the container runs serve.js.
+  "entry": ["src/main.jsx", "src/sw.js", "server/serve.js"],
+
+  // Report every duplicate pair, not only widespread copy-paste.
+  "duplicates": {
+    "minOccurrences": 2
+  },
+
+  // Complexity scoring covers the app, not the tests. A `describe` block is a
+  // list of cases, not a unit of logic, so its length says nothing about risk.
+  // Dead-code and duplication analysis still reads the test files.
+  "health": {
+    "ignore": ["**/*.test.js", "**/*.test.jsx", "src/test-utils.jsx"]
+  },
+
+  // Every cleanup rule fails the run. Nothing stays advisory.
+  "rules": {
+    "unused-dependencies": "error",
+    "unused-dev-dependencies": "error"
+  },
+
+  // Verified false positives from `fallow security`, kept here so the next
+  // reader sees the reasoning instead of re-deriving it:
+  //   src/lib/tripData.js fetch()      — every URL is a relative same-origin
+  //     path, and tripId is allowlisted against the fetched manifest.
+  //   server/save.js execFile() — no shell. commandFor() allowlists the action
+  //     and matches both ids, and `--` ends the options before any value.
+  //   src/sw.js fetch()               — it only repeats a request that the page made, and the
+  //     fetch listener drops every other origin first.
+  //   src/components/ResearchDialog.jsx — the marked renderer escapes every raw
+  //     HTML token and hardenLinks() allowlists the href scheme.
+  // @emotion/react and @emotion/styled are peer dependencies of @mui/material.
+  // MUI loads them at run time, so no file in src/ imports them by name.
+  "ignoreDependencies": ["@emotion/react", "@emotion/styled"]
+}
