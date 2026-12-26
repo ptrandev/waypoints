@@ -90,7 +90,10 @@ from the server itself.
 Your phone needs an address that starts with `https` to save an offline copy. Tailscale gives you one that
 only your devices can open.
 
-**You:** Install Tailscale on the server and your phone, then sign in on both. Turn on HTTPS certificates in
+If you're running the app in a VM, install Tailscale inside the VM because the app only accepts connections
+from its own machine. You can keep Tailscale running on the host, and the VM will show up as its own device.
+
+**You:** Install Tailscale on the machine running the app and on your phone, then sign in on both. Turn on HTTPS certificates in
 the Tailscale admin page and run this on the server.
 
 ```bash
