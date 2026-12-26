@@ -46,6 +46,12 @@ def published_files():
             yield path, name
 
 
+def open_to_readers(top):
+    """The container reads as another user. A strict umask would hide the files from it."""
+    for path in (folder(), folder() / "releases", top, *top.rglob("*")):
+        path.chmod(0o755 if path.is_dir() else 0o644)
+
+
 def same_files(old, new):
     def contents(top):
         return {p.relative_to(top).as_posix(): p.read_bytes() for p in top.rglob("*") if p.is_file()}
@@ -78,6 +84,7 @@ def publish(again=False):
         target = draft / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
+    open_to_readers(draft)
     if same_files(current(), draft) or (not again and same_files(undone(), draft)):
         shutil.rmtree(draft)
         return None

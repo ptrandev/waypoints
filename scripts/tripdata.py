@@ -18,6 +18,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import tempfile
 import urllib.parse
 from datetime import date
@@ -174,6 +175,14 @@ def metres(a, b):
 def day_title(day_date):
     """`2026-10-11` becomes `Sun Oct 11`."""
     return date.fromisoformat(day_date).strftime("%a %b %-d")
+
+
+def use_hooks():
+    """Turn on the git hooks that keep your data out of this public repo. A hook of your own stays."""
+    if (ROOT / ".git").exists():
+        found = subprocess.run(["git", "config", "core.hooksPath"], cwd=ROOT, capture_output=True, text=True)
+        if not found.stdout.strip():
+            subprocess.run(["git", "config", "core.hooksPath", "hooks"], cwd=ROOT, check=True)
 
 
 def app_url(trip_id, **position):

@@ -67,6 +67,7 @@ def start_container():
 
 
 def start():
+    tripdata.use_hooks()
     # The app shows a published copy, so there must be one before it starts.
     live.folder().mkdir(parents=True, exist_ok=True)
     with sync.one_at_a_time():

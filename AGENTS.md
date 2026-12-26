@@ -27,8 +27,9 @@ Run every command from the top of this repo.
 | `<data>/regions/<region>/` | What stays true about a place between trips | The user only |
 | `<data>/trips/<id>/` | Everything about one trip | The user, and a short list of files for the phones |
 
-**Never write a private fact into this repo**, not even in an example or a commit message.
-`scripts/check-public.py` checks each commit, but it knows only the names that it can find.
+**Never write a private fact into this repo**, not even in an example or a commit message. The git hooks
+refuse a commit or a push that holds one. Never skip them with `--no-verify`. They know the people, trips,
+places, and hotels in the data. Add any other private word to `<data>/private-words.txt`.
 
 ## 2. The jobs
 
@@ -125,6 +126,7 @@ Other writers can change the same data: the user, the app, or an agent on anothe
 | `npm test` | `web/` | The app, both servers, and the offline copy |
 | `fallow`, when it is installed | `web/` | Dead code, duplication, and complexity |
 
-Run `git config core.hooksPath hooks` one time, so that git runs the privacy check before each commit.
+GitHub runs the same checks on each push. It does not know the user's names, so the hooks on this machine
+are the real guard. If they are off, run `git config core.hooksPath hooks`.
 `web/server/published.json` is the list of files that the phones can read. Profiles, prep, itineraries,
 and cut places must never match it.

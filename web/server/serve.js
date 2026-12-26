@@ -33,13 +33,16 @@ export function createApp({ app, live }) {
     res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ ok: true, trips: ids.length }));
   }
 
+  function findFile(path) {
+    if (!path.startsWith('trips/')) return findInside(app, path || 'index.html');
+    const inTrips = path.slice('trips/'.length);
+    return isPublished(inTrips) ? findInside(trips, inTrips) : null;
+  }
+
   async function answer(req, res, path) {
     if (path === 'healthz') return sendHealth(res);
     if (path === 'sw.js') return sendWorker(res);
-    const inTrips = path.startsWith('trips/') ? path.slice('trips/'.length) : null;
-    const file = inTrips === null
-      ? await findInside(app, path || 'index.html')
-      : isPublished(inTrips) && await findInside(trips, inTrips);
+    const file = await findFile(path);
     if (!file) return res.writeHead(404).end('Not found');
     return sendFile(req, res, file, path.startsWith('assets/') ? { 'cache-control': FOR_EVER } : {});
   }

@@ -20,6 +20,12 @@ it. Keep it in a private git repository, apart from the planner's own code.
 | `regions/` | What stays true about a place. The next trip there inherits it |
 | `trips/` | One folder per trip |
 | `AGENTS.md` | Your own rules for the agent. They win over the planner's rules |
+| `private-words.txt` | Words that must never reach the planner's public repo, one on each line |
+"""
+
+PRIVATE_WORDS = """# One word or phrase on each line. The planner refuses a commit to its public repo that holds one.
+# It already knows the names of your people, trips, places, and hotels.
+# Add the rest: last names, your employer, your street, an event that you go to.
 """
 
 DATA_AGENTS = """# My rules
@@ -40,6 +46,7 @@ def create_data_folder(folder):
     write_json(folder / "trips" / "trips.json", [])
     write_text(folder / "README.md", DATA_README)
     write_text(folder / "AGENTS.md", DATA_AGENTS)
+    write_text(folder / "private-words.txt", PRIVATE_WORDS)
     write_text(folder / ".gitignore", ".DS_Store\n.env\n.env.*\n")
 
 

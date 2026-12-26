@@ -313,6 +313,7 @@ def cmd_init(args):
     folder = Path(args.folder or tripdata.setting("TRIP_DATA") or "data").expanduser()
     folder = (tripdata.ROOT / folder).resolve()
     newtrip.create_data_folder(folder)
+    tripdata.use_hooks()
     print(f"Created {folder}")
     if folder != tripdata.ROOT / "data":
         print(f"Add this line to {tripdata.ROOT / '.env'}:\nTRIP_DATA={folder}")

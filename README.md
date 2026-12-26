@@ -74,8 +74,14 @@ without a signal. On the phone, the app only reads. To change the plan, tell you
 | Your data folder | Profiles, trips, and notes. You keep it in a private repository of your own |
 | The copy on your phone | The plan, the places, the research notes, and the map pictures. It leaves out profiles, bookings, and cut places |
 
-A git hook refuses a commit to this repo when it finds a name from your data folder, a private file, or a key. Your agent
-sends what it reads to the AI company that you chose, so its privacy terms apply too.
+Git hooks refuse a commit or a push to this repo when it holds something private:
+
+- a person, trip, place, or hotel from your data
+- a word from your own list, `private-words.txt`
+- an e-mail address, a home folder path, or a key
+- a photo that says where somebody took it
+
+Your agent sends what it reads to the AI company that you chose, so its privacy terms apply too.
 
 ## Limits
 

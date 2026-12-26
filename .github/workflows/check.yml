@@ -1,0 +1,70 @@
+# Every check that AGENTS.md section 8 lists, on each push and each pull request.
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  private:
+    name: Nothing private
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      # GitHub does not know the names in your data. It looks for paths, addresses, and keys.
+      - run: python3 scripts/check-public.py --all
+      - name: Keys in the whole history
+        run: >
+          docker run --rm -v "$PWD:/repo:ro"
+          -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo
+          ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --no-banner --redact
+
+  scripts:
+    name: Scripts and guides (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix: { python: ["3.9", "3.14"] }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "${{ matrix.python }}" }
+      - run: python3 -m unittest discover -s scripts
+      - run: python3 scripts/lint-notes.py --kit
+      - run: python3 scripts/trip.py check
+
+  app:
+    name: App
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci
+      - run: npm run coverage
+      - name: Dead code, duplication, and complexity
+        run: npx --yes fallow@3.26.0 --coverage coverage/coverage-final.json
+
+  container:
+    name: Container
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      # It builds the image, publishes the demo, starts the app, and waits until it answers.
+      - run: python3 scripts/deploy.py start
+      - run: curl --fail --silent http://127.0.0.1:8080/trips/lisbon-2027/schedule.json > /dev/null

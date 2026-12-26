@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs before each commit. Turn it on one time with: git config core.hooksPath hooks
+# Runs before each commit. `trip.py init` and `deploy.py start` turn the hooks on.
 # The privacy check always runs. The web checks run when a file under web/ changed.
 
 cd "$(git rev-parse --show-toplevel)" || exit 1

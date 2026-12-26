@@ -20,8 +20,10 @@ The job ends when each traveler has a profile, and when the user knows how to st
 5. **Fill in `<data>/profile/preferences.md`** the same way. Keep the planner's default when they have no view.
 6. **Write their rules for you** in `<data>/AGENTS.md`. Ask two things: can you save and push a trip change
    without asking, and which browser can you use.
-7. **Check and save:** `python3 scripts/trip.py check`, then
+7. **Ask for private words:** last names, an employer, a street. Add them to `<data>/private-words.txt`, one on each
+   line. The planner then refuses to put them in its public repo.
+8. **Check and save:** `python3 scripts/trip.py check`, then
    `python3 scripts/sync.py save "Set up the profiles"`.
-8. **Finish.** Say that `/trip-start` plans a trip, and that `docs/setup.md` part 2 puts the app on a phone.
+9. **Finish.** Say that `/trip-start` plans a trip, and that `docs/setup.md` part 2 puts the app on a phone.
 
 A profile is private. Never copy a fact from it into this repo.

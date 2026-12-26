@@ -303,6 +303,14 @@ class Publishing(SyncCase):
 
 
 class PublishedCopy(SyncCase):
+    def test_the_container_can_read_it_on_a_machine_that_hides_new_files(self):
+        ana = self.one_folder()
+        old = os.umask(0o077)
+        self.addCleanup(os.umask, old)
+        self.ok(ana.sync("save", "First"))
+        modes = {oct(p.stat().st_mode & 0o777) for p in (ana.live, *ana.live.rglob("*")) if p.name != "current"}
+        self.assertEqual({"0o755", "0o644"}, modes)
+
     """live.py on its own, with no checks and no git."""
 
     def setUp(self):
