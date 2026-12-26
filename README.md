@@ -1,8 +1,10 @@
 # Waypoints
 
-Waypoints is a kit for planning trips with a coding agent. I plan trips by chatting with the agent,
+Waypoints is a kit for planning trips with a coding agent. You plan a trip by chatting with the agent,
 then open the plan in the web app. You can see each day's stops beside a map of the route, even on
 your phone without a signal. Your trip files live in a private folder.
+
+https://github.com/user-attachments/assets/288622d8-76fc-404b-aac8-537cbbce5bd0
 
 ## Try the Lisbon demo
 
