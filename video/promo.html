@@ -1,0 +1,622 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Waypoints demo video</title>
+<link rel="icon" href="logo.png" />
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    margin: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, 'SF Pro Display', Helvetica, Arial, sans-serif;
+    color: #1c1b19;
+  }
+  #bg,
+  .sc,
+  .card {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .card {
+    display: grid;
+    place-items: center;
+    background: #f6f3ec;
+    font-weight: 800;
+    font-size: 132px;
+    letter-spacing: -0.035em;
+  }
+  .card span {
+    display: inline-block;
+    margin: 0 0.13em;
+    will-change: transform;
+  }
+  .win {
+    position: absolute;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 34px 90px #0005;
+  }
+  .win > .in {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+  }
+  .in img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+  }
+  .hl {
+    position: absolute;
+    border: 4px solid #c85a14;
+    border-radius: 14px;
+    box-shadow: 0 0 0 7px #c85a1433;
+  }
+  #cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 44px;
+    text-align: center;
+  }
+  #cap b {
+    display: inline-block;
+    background: #1c1b19;
+    color: #fff;
+    font-weight: 600;
+    font-size: 46px;
+    letter-spacing: -0.01em;
+    padding: 15px 34px 17px;
+    border-radius: 22px;
+  }
+  .ring {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    margin: -60px;
+    border-radius: 50%;
+    border: 7px solid #c85a14;
+    background: #c85a1430;
+    z-index: 8;
+  }
+  .bub {
+    position: absolute;
+    border-radius: 34px;
+    padding: 26px 34px;
+    font-size: 43px;
+    line-height: 1.24;
+    font-weight: 550;
+    letter-spacing: -0.015em;
+    box-shadow: 0 14px 40px #0003;
+  }
+  .me {
+    background: #1c1b19;
+    color: #fff;
+    border-bottom-right-radius: 8px;
+  }
+  .ai {
+    background: #fff;
+    border-bottom-left-radius: 8px;
+  }
+  .pc {
+    position: absolute;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 50px #0003;
+    overflow: hidden;
+    font-size: 27px;
+    font-weight: 600;
+  }
+  .pc .bar {
+    background: #e4e0d8;
+    padding: 12px 18px;
+    font-size: 23px;
+    color: #5c5850;
+    white-space: nowrap;
+  }
+  .pc .bd {
+    padding: 20px;
+    line-height: 1.35;
+  }
+</style>
+<div id="bg"></div>
+<div id="root"></div>
+<div id="cap"><b></b></div>
+<script>
+  let T; // timeline.json
+  const $ = (h, p = root) => {
+    const d = document.createElement('div');
+    d.innerHTML = h.trim();
+    const e = d.firstChild;
+    p.append(e);
+    return e;
+  };
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)),
+    pr = (t, a, d) => cl((t - a) / d),
+    eo = (x) => 1 - (1 - x) ** 3,
+    io = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2),
+    back = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2),
+    mix = (a, b, k) => a + (b - a) * k;
+  const cam = (t, ks, d = 0.75) => {
+    let v = ks[0].slice(1);
+    for (const k of ks.slice(1)) {
+      const e = io(pr(t, k[0], d));
+      v = v.map((x, i) => mix(x, k[i + 1], e));
+    }
+    return v;
+  };
+  const vis = (e, o) => {
+    e.style.opacity = o;
+    e.style.visibility = o > 0 ? 'visible' : 'hidden';
+  };
+  // An app window. A camera is [center x, center y, zoom] in the app's own pixels.
+  function win(x, y, w, h, aw, ah, shots, p) {
+    const e = $(
+        `<div class=win style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class=in style="width:${aw}px;height:${ah}px">${shots.map((s) => `<img src="build/shots/${s}.png" width=${aw} height=${ah}>`).join('')}</div></div>`,
+        p,
+      ),
+      inn = e.firstChild,
+      im = [...inn.querySelectorAll('img')],
+      base = w / aw;
+    let c;
+    return {
+      e,
+      inn,
+      im,
+      set([cx, cy, z]) {
+        const s = base * z,
+          tx = cl(w / 2 - cx * s, w - aw * s, 0),
+          ty = cl(h / 2 - cy * s, Math.min(0, h - ah * s), 0);
+        c = { s, tx, ty };
+        inn.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+      },
+      show(k, t, at) {
+        im.forEach((m, i) => vis(m, i <= k ? 1 : 0));
+        if (k && at != null) im[k].style.opacity = pr(t, at, 0.12);
+      },
+      at: (ax, ay) => [x + c.tx + ax * c.s, y + c.ty + ay * c.s],
+    };
+  }
+  const hl = (w, b, pad = 6) =>
+    $(
+      `<div class=hl style="left:${b.x - pad}px;top:${b.y - pad}px;width:${b.width + 2 * pad}px;height:${b.height + 2 * pad}px;border-width:2.4px;box-shadow:0 0 0 4px #c85a1433"></div>`,
+      w.inn,
+    );
+  const mid = (b) => [b.x + b.width / 2, b.y + b.height / 2];
+  function pointer(p) {
+    const c = $(
+      '<div><svg viewBox="0 0 24 24" width=62 height=62><path d="M4 2l15 12.5-6.6.8 3.8 6.6-2.7 1.5-3.7-6.7L4 21z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div>',
+      p,
+    );
+    c.style.cssText = 'position:absolute;width:62px;height:62px;z-index:9;filter:drop-shadow(0 4px 6px #0006)';
+    return (xy, o = 1, press = 0) => {
+      c.style.transform = `translate(${xy[0] - 10}px,${xy[1] - 5}px) scale(${1 - 0.16 * press})`;
+      vis(c, o);
+    };
+  }
+  function ring(p) {
+    const r = $('<div class=ring></div>', p);
+    return (xy, t, at) => {
+      const k = pr(t, at, 0.5);
+      r.style.left = xy[0] + 'px';
+      r.style.top = xy[1] + 'px';
+      r.style.transform = `scale(${mix(0.25, 1.1, eo(k))})`;
+      vis(r, t >= at && k < 1 ? 1 - k * k : 0);
+    };
+  }
+  const typed = (el, q, n, on) => {
+    el.innerHTML =
+      q.slice(0, n) +
+      (on ? '<span style="position:absolute;width:4px;height:1.08em;margin:.08em 0 0 3px;background:#fff"></span>' : '') +
+      `<span style="opacity:0">${q.slice(n)}</span>`;
+  };
+  const dot3 = (b, t) => {
+    b.innerHTML = [0, 1, 2].map((i) => `<span style="opacity:${i <= Math.floor(t * 6) % 3 ? 1 : 0.25}">●</span>`).join('');
+  };
+  const press = (t, at) => cl(1 - Math.abs(t - at) / 0.12);
+  let S = [],
+    B = {};
+  function card(i, color) {
+    const s = T.scenes[i],
+      e = $(
+        `<div class=card style="${color || ''}"><div>${s.title
+          .replace(/'/g, '’')
+          .split(' ')
+          .map((w) => `<span>${w}</span>`)
+          .join('')}</div></div>`,
+      );
+    const ws = [...e.querySelectorAll('span')];
+    return (t) => {
+      const a = t - s.start;
+      ws.forEach((w, k) => {
+        const q = back(pr(a, 0.02 + k * 0.07, 0.38));
+        w.style.transform = `translateY(${(1 - q) * 90}px)`;
+        w.style.opacity = pr(a, 0.02 + k * 0.07, 0.15);
+      });
+      const out = io(pr(a, T.card - 0.28, 0.28));
+      e.style.transform = `translateY(${-1080 * out}px)`;
+      vis(e, t >= s.start && a < T.card ? 1 : 0);
+    };
+  }
+  const scene = (i, bg, f) => {
+    const e = $(`<div class=sc style="background:${bg}"></div>`),
+      s = T.scenes[i],
+      up = f(
+        e,
+        s,
+        s.cues.map((c) => c.start),
+      );
+    S.push((t) => {
+      const on = t >= s.start && t < s.end;
+      vis(e, on ? 1 : 0);
+      if (on) up(t);
+    });
+  };
+  window.init = async () => {
+    T = await (await fetch('timeline.json')).json();
+    for (const n of ['plan', 'choose', 'chat', 'go']) Object.assign(B, await (await fetch(`build/shots/${n}.json`)).json());
+    // 1 the pile
+    scene(0, '#e9e4da', (e, s, L) => {
+      const pcs = [
+        [
+          'tab',
+          '10 best things to do in Lisbon',
+          '<div style="height:120px;background:linear-gradient(120deg,#f3b562,#e8722c)"></div><p>1. Ride the tram<br>2. Eat a custard tart',
+        ],
+        ['note', '', 'Record shop near Chiado?? ask Sam'],
+        ['tab', 'Castle tickets - opening hours', '<p>Monday to Sunday<br>Last entry…<br>Book online'],
+        [
+          'tab',
+          'Lisbon trip FINAL v3.xlsx',
+          '<table style="width:100%;font-size:22px"><tr><td>Fri<td>arrive<td>?<tr><td>Sat<td>castle<td>11:00?<tr><td>Sun<td>Belém<td>tram?</table>',
+        ],
+        ['note', '', 'Day 2: castle first, THEN lunch'],
+        ['tab', 'Is Lisbon walkable? 47 answers', '<p>“Bring good shoes.”<br>“It is all hills.”'],
+        ['shot', 'Screenshot 214', '<img src="build/shots/plan-map.jpg" width=400>'],
+        [
+          'tab',
+          'Best tarts in Lisbon, ranked',
+          '<div style="height:110px;background:linear-gradient(120deg,#ffe29a,#f2b134)"></div><p>Everyone disagrees',
+        ],
+        ['note', '', 'Rain plan = tile museum'],
+        ['tab', 'Airport to Rossio by metro', '<p>Red line, then green line'],
+        ['tab', 'Trip ideas (shared note)', '<p>☐ fado<br>☐ viewpoint<br>☐ bookshop'],
+        ['note', '', 'which day is the flea market'],
+      ];
+      const P = [
+        [120, 90, -5],
+        [640, 60, 4],
+        [1290, 110, 3],
+        [330, 420, 4],
+        [1010, 360, -6],
+        [1400, 470, -4],
+        [90, 640, -3],
+        [770, 540, 3],
+        [560, 280, -7],
+        [1120, 690, 5],
+        [430, 120, 6],
+        [930, 150, -3],
+      ];
+      const el = pcs.map(([k, h, b], i) => {
+        const n = k === 'note';
+        return $(
+          `<div class=pc style="left:${P[i][0]}px;top:${P[i][1]}px;width:${n ? 330 : 440}px;${n ? 'background:#ffe27a;font-size:34px;padding:16px' : ''}">${n ? '' : `<div class=bar>● ${h}</div>`}<div class=bd>${b}</div></div>`,
+          e,
+        );
+      });
+      const full = L[2] + 0.3,
+        clear = s.end - 0.6;
+      return (t) => {
+        el.forEach((x, i) => {
+          const a = i < 5 ? -1 : 0.25 + ((i - 5) * (full - 0.25)) / 7,
+            q = back(pr(t, a, 0.4)),
+            o = io(pr(t, clear + (i % 4) * 0.03, 0.4));
+          const cx = 960 - P[i][0] - 200,
+            cy = 430 - P[i][1] - 120;
+          x.style.transform = `translate(${(i % 2 ? 1 : -1) * (1 - q) * 500 + cx * o}px,${(1 - q) * 300 + cy * o}px) rotate(${(P[i][2] + 1.2 * Math.sin(t * 2.2 + i * 1.7)) * (1 - o)}deg) scale(${mix(1, 0.1, o)})`;
+          vis(x, t >= a ? 1 - pr(o, 0.75, 0.25) : 0);
+        });
+      };
+    });
+    // 2 the name, then the chat that makes the plan
+    scene(1, '#c85a14', (e, s, L) => {
+      const l = $(
+          '<img src=logo.png style="position:absolute;left:830px;top:170px;width:260px;border-radius:60px;box-shadow:0 24px 60px #0004;border:6px solid #fff">',
+          e,
+        ),
+        h = $(
+          '<div style="position:absolute;left:0;right:0;top:500px;text-align:center;color:#fff;font-weight:800;font-size:150px;letter-spacing:-.04em">' +
+            s.title +
+            '</div>',
+          e,
+        );
+      const bub = (k, css, x) => $(`<div class="bub ${k}" style="font-size:50px;${css}">${x}</div>`, e),
+        q = 'Three days in Lisbon in May';
+      const m1 = bub('me', 'right:380px;top:70px;width:660px;white-space:nowrap', ''),
+        a1 = bub('ai', 'left:380px;top:214px', 'What would make this trip a win?'),
+        m2 = bub('me', 'right:380px;top:358px', 'Castle views and a record shop');
+      const day = (d, n, c) =>
+        `<div class=dy style="display:flex;align-items:center;gap:26px;margin-top:16px"><span style="background:${c};color:#fff;border-radius:16px;padding:6px 0;width:122px;text-align:center;font-size:42px;font-weight:700">${d}</span>${n}</div>`;
+      const a2 = bub(
+          'ai',
+          'left:380px;top:502px;width:800px',
+          'Here’s an area for each day:' +
+            day('Fri', 'Baixa and Chiado', '#2f6da8') +
+            day('Sat', 'Alfama, with the castle', '#2e7d5b') +
+            day('Sun', 'Belém', '#b07a10'),
+        ),
+        m3 = bub('me', 'right:380px;top:770px', 'Looks good'),
+        dys = [...a2.querySelectorAll('.dy')];
+      const w = win(330, 70, 1260, 709, 1280, 720, ['plan-fri'], e);
+      w.set([640, 360, 1]);
+      const T1 = L[1] - 0.1,
+        T2 = L[2] - 0.05,
+        T3 = L[2] + 0.95,
+        T4 = L[4] - 0.05,
+        T5 = L[5] - 0.05,
+        T6 = L[5] + 1.75,
+        busy = $(
+          '<div class="bub ai" style="left:380px;top:905px;font-size:40px;color:#5c5850"><b></b>&nbsp; finding places</div>',
+          e,
+        );
+      return (t) => {
+        const a = t - s.start,
+          out = io(pr(t, T1 - 0.35, 0.35)),
+          q0 = back(pr(a, 0, 0.45));
+        l.style.transform = `translateY(${-900 * out}px) scale(${q0}) rotate(${(1 - q0) * -25}deg)`;
+        const r = back(pr(a, 0.15, 0.45));
+        h.style.transform = `translateY(${(1 - r) * 120 - 900 * out}px)`;
+        h.style.opacity = pr(a, 0.15, 0.2);
+        const n = Math.floor(cl((t - T1 - 0.1) / 1.1) * q.length);
+        typed(m1, q, n, t < T1 + 1.3);
+        const up = 150 * io(pr(t, T5 + 0.55, 0.4)) - 230 * (1 - io(pr(t, T4 - 0.35, 0.45))),
+          gone = io(pr(t, T6 - 0.1, 0.4));
+        dot3(busy.firstChild, t);
+        m2.style.boxShadow = `0 14px 40px #0003,0 0 0 ${9 * pr(t, L[3], 0.25) * (1 - pr(t, L[4] - 0.2, 0.2))}px #ffe27a`;
+        [
+          [m1, T1],
+          [a1, T2],
+          [m2, T3],
+          [a2, T4],
+          [m3, T5],
+          [busy, T5 + 0.7],
+        ].forEach(([x, at]) => {
+          x.style.transform = `translateY(${(1 - back(pr(t, at, 0.4))) * 50 - up - gone * 1100}px)`;
+          vis(x, pr(t, at, 0.15));
+        });
+        dys.forEach((x, i) => {
+          x.style.opacity = pr(t, T4 + 0.35 + i * 0.35, 0.2);
+        });
+        const p = back(pr(t, T6, 0.55));
+        w.e.style.transform = `translateY(${(1 - p) * 900}px)`;
+        vis(w.e, t >= T6 ? 1 : 0);
+      };
+    });
+    // 3 the day
+    scene(2, '#2f6da8', (e, s, L) => {
+      const w = win(200, 56, 1520, 855, 1280, 720, ['plan-fri', 'plan-sat', 'plan-castle'], e),
+        pt = pointer(e),
+        r = ring(e),
+        h = hl(w, { x: B.booking.x, y: B.booking.y, width: 350, height: 44 }, 7),
+        sat = mid(B.sat),
+        cas = mid(B.castle),
+        tag = (x, y, l) =>
+          $(
+            `<div style="position:absolute;left:${x}px;top:${y}px;background:#ffe27a;border-radius:10px;padding:7px 13px;font-size:17px;font-weight:700;box-shadow:0 6px 18px #0003;white-space:nowrap;transform-origin:0 50%">${l}</div>`,
+            w.inn,
+          ),
+        g1 = tag(225, B.louie.y - 8, 'Your record shop'),
+        g2 = tag(318, B.castle.y - 8, 'Your castle views'),
+        c1 = L[1] + 0.55,
+        c2 = L[3] + 0.5,
+        A = s.start + T.card - 0.3;
+      return (t) => {
+        w.set(
+          cam(t, [
+            [0, 640, 360, 1],
+            [A + 0.3, 240, 430, 1.6],
+            [c1 - 0.85, 300, 240, 1.5],
+            [c1 + 0.35, 240, 390, 1.6],
+            [L[2] - 0.15, 866, 410, 1.5],
+            [c2 - 0.9, 430, 400, 1.35],
+            [c2 + 0.35, 1080, 270, 1.9],
+          ]),
+        );
+        w.show(t >= c2 ? 2 : t >= c1 ? 1 : 0, t, t >= c2 ? c2 : c1);
+        const k1 = io(pr(t, c1 - 0.75, 0.7)),
+          k2 = io(pr(t, c2 - 0.75, 0.7)),
+          k3 = io(pr(t, c2 + 0.45, 0.6)),
+          ax = mix(mix(mix(700, sat[0], k1), cas[0] - 40, k2), 1130, k3),
+          ay = mix(mix(mix(560, sat[1], k1), cas[1], k2), 425, k3);
+        pt(w.at(ax, ay), pr(t, c1 - 1, 0.2), Math.max(press(t, c1), press(t, c2)));
+        t < c1 + 1 ? r(w.at(...sat), t, c1) : r(w.at(cas[0] - 40, cas[1]), t, c2);
+        vis(h, pr(t, L[4] - 0.1, 0.2));
+        [
+          [g1, L[0] + 0.35, c1 - 0.9],
+          [g2, c1 + 0.6, L[2] - 0.2],
+        ].forEach(([g, a, b]) => {
+          g.style.transform = `scale(${back(pr(t, a, 0.3))})`;
+          vis(g, pr(t, a, 0.1) * (1 - pr(t, b, 0.15)));
+        });
+      };
+    });
+    // 4 pick
+    scene(3, '#2e7d5b', (e, s, L) => {
+      const w = win(220, 50, 1480, 870, 920, 560, ['choose-0', 'choose-1'], e),
+        pt = pointer(e),
+        r = ring(e),
+        k = mid(B.keep),
+        c = mid(B.cut),
+        cl1 = L[3] + 0.8,
+        A = s.start + T.card - 0.3,
+        h = hl(w, { x: B.row.x + 4, y: B.row.y, width: B.row.width - 10, height: B.row.height }, 0),
+        ds = [253, 389, 525].map((y) => hl(w, { x: 247, y, width: 212, height: 18 }, 4));
+      return (t) => {
+        w.set(
+          cam(t, [
+            [0, 460, 280, 1],
+            [L[1] - 0.1, 560, 360, 1.25],
+            [L[2] - 0.2, 470, 390, 1.42],
+            [L[3] - 0.3, 577, B.row.y, 1.34],
+            [L[4] - 0.1, 577, B.row.y + 110, 1.3],
+          ]),
+        );
+        w.show(t >= cl1 ? 1 : 0, t, cl1);
+        const a = io(pr(t, cl1 - 0.9, 0.8)),
+          b = io(pr(t, L[4] + 0.1, 0.6));
+        pt(w.at(mix(mix(560, k[0], a), c[0], b), mix(mix(420, k[1], a), c[1] + 136, b)), pr(t, cl1 - 1.2, 0.2), press(t, cl1));
+        r(w.at(...k), t, cl1);
+        ds.forEach((d, i) => vis(d, pr(t, L[2] + i * 0.12, 0.2) * (1 - pr(t, L[3] - 0.35, 0.2))));
+        vis(h, pr(t, L[3] - 0.05, 0.2) * (1 - pr(t, L[4], 0.2)));
+      };
+    });
+    // 5 ask
+    scene(4, '#c85a14', (e, s, L) => {
+      const w = win(790, 56, 1070, 855, 1280, 900, ['chat-0', 'chat-1'], e),
+        q = 'Fit Manteigaria into Friday afternoon',
+        me = $('<div class="bub me" style="left:150px;top:90px;width:580px;min-height:158px"></div>', e),
+        a1 = $(
+          '<div class="bub ai" style="left:60px;top:300px;width:600px">Manteigaria is now on Friday at <b>16:45</b>.</div>',
+          e,
+        ),
+        a2 = $(
+          '<div class="bub ai" style="left:60px;top:490px;width:600px">It falls between the bookshop and dinner, with no backtracking.</div>',
+          e,
+        ),
+        a3 = $('<div class="bub ai" style="left:60px;top:732px;width:600px">Nothing else moved.</div>', e),
+        dots = $('<div class="bub ai" style="left:60px;top:300px;font-size:36px;color:#5c5850"><b></b></div>', e),
+        A = L[2] - 0.45,
+        ch = L[3] - 0.1,
+        note = $(
+          '<div class=pc style="left:200px;top:300px;width:430px;background:#ffe27a;font-size:54px;font-weight:700;padding:38px 40px;line-height:1.25">Tart shop:<br>what time?</div>',
+          e,
+        ),
+        h = hl(w, B.added, 3),
+        r = $('<div class=hl style="border-radius:50%"></div>', w.inn),
+        lp = mid(B.addedpin);
+      const base = ((855 / 900) * 1280) / 1070;
+      return (t) => {
+        w.set(
+          cam(t, [
+            [0, 470, 450, base],
+            [s.start + T.card, 250, 560, base * 1.3],
+            [L[3] - 0.55, 250, 700, base * 1.65],
+            [L[3] + 1.35, 850, 450, base * 1.42],
+            [L[4] - 0.15, 250, 660, base * 1.35],
+          ]),
+        );
+        w.show(t >= ch ? 1 : 0, t, ch);
+        const g = io(pr(t, A - 0.3, 0.35));
+        note.style.transform = `translateX(${-800 * g}px) rotate(-4deg) scale(${back(pr(t, L[0] - 0.1, 0.4))})`;
+        const n = Math.floor(cl((t - A - 0.1) / 1.6) * q.length);
+        typed(me, q, n, t < A + 1.8);
+        vis(me, pr(t, A, 0.15));
+        me.style.transform = `scale(${mix(0.8, 1, back(pr(t, A, 0.35)))})`;
+        dot3(dots.firstChild, t);
+        vis(dots, t > A + 1.8 && t < L[3] + 0.25 ? 1 : 0);
+        [
+          [a1, L[3] + 0.25],
+          [a2, L[3] + 1.3],
+          [a3, L[4] - 0.05],
+        ].forEach(([b, at]) => {
+          b.style.transform = `translateY(${(1 - back(pr(t, at, 0.4))) * 50}px)`;
+          vis(b, pr(t, at, 0.15));
+        });
+        vis(h, pr(t, ch + 0.15, 0.2) * (1 - pr(t, L[3] + 1.2, 0.2)));
+        const z = (t * 1.6) % 1,
+          R = 20 + z * 16;
+        r.style.cssText = `position:absolute;border:3px solid #c85a14;border-radius:50%;left:${lp[0] - R}px;top:${lp[1] - R}px;width:${2 * R}px;height:${2 * R}px;`;
+        vis(r, t > L[3] + 1.4 && t < L[4] ? 1 - z : 0);
+      };
+    });
+    const at = (y, z) => [430 - 40 - z * (20 + (y * 560) / 390), z];
+    // 6 the phone
+    scene(5, '#f2b134', (e, s, L) => {
+      const f = $(
+          '<div style="position:absolute;left:660px;top:40px;width:600px;height:1230px;border-radius:84px;background:#161614;box-shadow:0 40px 100px #0005"></div>',
+          e,
+        ),
+        w = win(20, 20, 560, 1149, 390, 800, ['go-0', 'go-1'], f),
+        r = ring(e),
+        A = s.start + T.card - 0.3,
+        d = mid(B.dir),
+        fb = mid(B.fallbtn),
+        t1 = L[2] + 0.5,
+        t2 = (s.cues[3].parts[1] ?? L[3] + 0.8) + 0.3,
+        pill = $(
+          '<div style="position:absolute;left:1330px;top:380px;background:#fff;border-radius:30px;padding:26px 38px;font-size:52px;font-weight:700;box-shadow:0 14px 40px #0003">✈︎ No signal</div>',
+          e,
+        );
+      e.querySelector('.ring').style.border = '8px solid #1c1b19';
+      w.e.style.borderRadius = '66px';
+      w.e.style.boxShadow = 'none';
+      w.set([195, 400, 1]);
+      return (t) => {
+        const [ty, z] = cam(t, [
+          [0, 0, 1],
+          [L[1] - 0.3, ...at(355, 1.6)],
+          [L[2] - 0.1, ...at(440, 1.6)],
+          [L[3] - 0.1, ...at(590, 1.6)],
+          [L[5] - 0.1, 0, 1],
+        ]);
+        const q = eo(pr(t, A, 0.6));
+        f.style.transformOrigin = '300px 0';
+        f.style.transform = `translateY(${(1 - q) * 1100 + ty}px) scale(${z})`;
+        w.show(t >= t2 ? 1 : 0, t, t2);
+        const tap = t < t2 - 0.3 ? d : fb,
+          bx = f.getBoundingClientRect(),
+          sc = (z * 560) / 390;
+        r([bx.left + 20 * z + tap[0] * sc, bx.top + 20 * z + tap[1] * sc], t, t < t2 - 0.3 ? t1 : t2);
+        pill.style.transform = `scale(${back(pr(t, L[5] + 0.1, 0.35))})`;
+        vis(pill, pr(t, L[5] + 0.1, 0.1));
+      };
+    });
+    // 7 the end
+    scene(6, '#f6f3ec', (e, s, L) => {
+      const l = $('<img src=logo.png style="position:absolute;left:860px;top:130px;width:200px;border-radius:46px">', e),
+        h = $(
+          `<div style="position:absolute;left:0;right:0;top:390px;text-align:center;font-weight:800;font-size:150px;letter-spacing:-.04em">${s.title}</div>`,
+          e,
+        ),
+        u = $(
+          '<div style="position:absolute;left:0;right:0;top:610px;text-align:center"><span style="background:#c85a14;color:#fff;border-radius:26px;padding:18px 40px;font-size:52px;font-weight:650">github.com/ptrandev/waypoints</span></div>',
+          e,
+        );
+      return (t) => {
+        const a = t - s.start;
+        [
+          [l, 0],
+          [h, 0.1],
+          [u, 0.35],
+        ].forEach(([x, d]) => {
+          x.style.transform = `translateY(${(1 - back(pr(a, d, 0.45))) * 110}px)`;
+          x.style.opacity = pr(a, d, 0.2);
+        });
+      };
+    });
+    const cards = [2, 3, 4, 5].map((i) => card(i)),
+      cues = T.scenes.flatMap((s) =>
+        s.caps.map((c, i) => ({ ...c, end: s.caps[i + 1] ? s.caps[i + 1].start : Math.min(s.end, c.end + 0.5) })),
+      );
+    const b = document.querySelector('#cap b');
+    window.seek = (t) => {
+      S.forEach((f) => f(t));
+      cards.forEach((f) => f(t));
+      const c = cues.find((c) => t >= c.start - 0.03 && t < c.end);
+      b.textContent = c ? c.text.replace(/'/g, '’') : '';
+      vis(b, c ? 1 : 0);
+      document.getElementById('cap').style.zIndex = 20;
+    };
+    await Promise.all([...document.images].map((i) => i.decode().catch(() => console.log('missing', i.src))));
+    seek(0);
+    return T.end;
+  };
+</script>

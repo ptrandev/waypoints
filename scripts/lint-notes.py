@@ -37,7 +37,7 @@ MAX_SENTENCE_WORDS = 25
 NOTE_EXEMPT_NAMES = {"README.md"}
 # CLAUDE.md is one import line. It holds no prose.
 EXEMPT_PATHS = {"CLAUDE.md"}
-EXEMPT_DIRS = ("web/dist", "node_modules", ".git/", ".live/")
+EXEMPT_DIRS = ("web/dist", "video/build", "node_modules", ".git/", ".live/")
 # A template links to files that exist only after `trip.py new` copies it. test_trip.py checks a copy.
 TEMPLATES = "templates"
 

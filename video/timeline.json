@@ -1,0 +1,498 @@
+{
+ "scenes": [
+  {
+   "scene": 1,
+   "title": "",
+   "start": 0.0,
+   "end": 7.5,
+   "cues": [
+    {
+     "start": 0.5,
+     "end": 2.316,
+     "text": "Your trip is spread across forty tabs.",
+     "parts": [
+      0.5
+     ]
+    },
+    {
+     "start": 2.766,
+     "end": 4.602,
+     "text": "Plus notes, screenshots, and lists.",
+     "parts": [
+      2.766
+     ]
+    },
+    {
+     "start": 5.052,
+     "end": 6.824,
+     "text": "It's hard to see how it all fits together.",
+     "parts": [
+      5.052
+     ]
+    }
+   ],
+   "caps": [
+    {
+     "start": 0.5,
+     "end": 2.316,
+     "text": "Your trip is spread across forty tabs."
+    },
+    {
+     "start": 2.766,
+     "end": 4.602,
+     "text": "Plus notes, screenshots, and lists."
+    },
+    {
+     "start": 5.052,
+     "end": 6.824,
+     "text": "It's hard to see how it all fits together."
+    }
+   ]
+  },
+  {
+   "scene": 2,
+   "title": "Meet Waypoints",
+   "start": 7.5,
+   "end": 24.5,
+   "cues": [
+    {
+     "start": 8.0,
+     "end": 10.56,
+     "text": "You chat with an AI, and you plan the trip together.",
+     "parts": [
+      8.0
+     ]
+    },
+    {
+     "start": 11.01,
+     "end": 12.769,
+     "text": "Say where you're going, and for how long.",
+     "parts": [
+      11.01
+     ]
+    },
+    {
+     "start": 13.219,
+     "end": 15.98,
+     "text": "Say what matters, like castle views and a record shop,",
+     "parts": [
+      13.219
+     ]
+    },
+    {
+     "start": 15.98,
+     "end": 17.769,
+     "text": "and your plan is built around that.",
+     "parts": [
+      15.98
+     ]
+    },
+    {
+     "start": 18.219,
+     "end": 21.06,
+     "text": "It suggests one area a day, so you cross town less.",
+     "parts": [
+      18.219
+     ]
+    },
+    {
+     "start": 21.51,
+     "end": 23.963,
+     "text": "You say yes, and it finds places for each day.",
+     "parts": [
+      21.51
+     ]
+    }
+   ],
+   "caps": [
+    {
+     "start": 8.0,
+     "end": 10.56,
+     "text": "You chat with an AI, and you plan the trip together."
+    },
+    {
+     "start": 11.01,
+     "end": 12.769,
+     "text": "Say where you're going, and for how long."
+    },
+    {
+     "start": 13.219,
+     "end": 15.98,
+     "text": "Say what matters, like castle views and a record shop,"
+    },
+    {
+     "start": 15.98,
+     "end": 17.769,
+     "text": "and your plan is built around that."
+    },
+    {
+     "start": 18.219,
+     "end": 21.06,
+     "text": "It suggests one area a day, so you cross town less."
+    },
+    {
+     "start": 21.51,
+     "end": 23.963,
+     "text": "You say yes, and it finds places for each day."
+    }
+   ]
+  },
+  {
+   "scene": 3,
+   "title": "See your whole day",
+   "start": 24.5,
+   "end": 37.0,
+   "cues": [
+    {
+     "start": 25.9,
+     "end": 27.487,
+     "text": "Now you can see how each day will go.",
+     "parts": [
+      25.9
+     ]
+    },
+    {
+     "start": 27.937,
+     "end": 30.351,
+     "text": "Open Saturday for your stops, in walking order,",
+     "parts": [
+      27.937
+     ]
+    },
+    {
+     "start": 30.351,
+     "end": 32.046,
+     "text": "so you won't have to double back.",
+     "parts": [
+      30.351
+     ]
+    },
+    {
+     "start": 32.496,
+     "end": 34.707,
+     "text": "Click the castle to find out how to get tickets",
+     "parts": [
+      32.496
+     ]
+    },
+    {
+     "start": 34.707,
+     "end": 35.931,
+     "text": "before you reach the gate.",
+     "parts": [
+      34.707
+     ]
+    }
+   ],
+   "caps": [
+    {
+     "start": 25.9,
+     "end": 27.487,
+     "text": "Now you can see how each day will go."
+    },
+    {
+     "start": 27.937,
+     "end": 30.351,
+     "text": "Open Saturday for your stops, in walking order,"
+    },
+    {
+     "start": 30.351,
+     "end": 32.046,
+     "text": "so you won't have to double back."
+    },
+    {
+     "start": 32.496,
+     "end": 34.707,
+     "text": "Click the castle to find out how to get tickets"
+    },
+    {
+     "start": 34.707,
+     "end": 35.931,
+     "text": "before you reach the gate."
+    }
+   ]
+  },
+  {
+   "scene": 4,
+   "title": "Find stops along the way",
+   "start": 37.0,
+   "end": 49.0,
+   "cues": [
+    {
+     "start": 38.4,
+     "end": 39.904,
+     "text": "You've got room for one more stop.",
+     "parts": [
+      38.4
+     ]
+    },
+    {
+     "start": 40.354,
+     "end": 42.69,
+     "text": "Waypoints already found places near your route,",
+     "parts": [
+      40.354
+     ]
+    },
+    {
+     "start": 42.69,
+     "end": 44.28,
+     "text": "so you won't need a long detour.",
+     "parts": [
+      42.69
+     ]
+    },
+    {
+     "start": 44.73,
+     "end": 46.616,
+     "text": "Keep the custard tart shop with a click,",
+     "parts": [
+      44.73
+     ]
+    },
+    {
+     "start": 46.616,
+     "end": 48.266,
+     "text": "and drop the places you don't want.",
+     "parts": [
+      46.616
+     ]
+    }
+   ],
+   "caps": [
+    {
+     "start": 38.4,
+     "end": 39.904,
+     "text": "You've got room for one more stop."
+    },
+    {
+     "start": 40.354,
+     "end": 42.69,
+     "text": "Waypoints already found places near your route,"
+    },
+    {
+     "start": 42.69,
+     "end": 44.28,
+     "text": "so you won't need a long detour."
+    },
+    {
+     "start": 44.73,
+     "end": 46.616,
+     "text": "Keep the custard tart shop with a click,"
+    },
+    {
+     "start": 46.616,
+     "end": 48.266,
+     "text": "and drop the places you don't want."
+    }
+   ]
+  },
+  {
+   "scene": 5,
+   "title": "Change plans by asking",
+   "start": 49.0,
+   "end": 61.5,
+   "cues": [
+    {
+     "start": 50.4,
+     "end": 51.902,
+     "text": "Now the tart shop needs a time.",
+     "parts": [
+      50.4
+     ]
+    },
+    {
+     "start": 52.352,
+     "end": 54.086,
+     "text": "You don't have to rework the day yourself.",
+     "parts": [
+      52.352
+     ]
+    },
+    {
+     "start": 54.536,
+     "end": 56.298,
+     "text": "Just ask for it on Friday afternoon.",
+     "parts": [
+      54.536
+     ]
+    },
+    {
+     "start": 56.748,
+     "end": 58.875,
+     "text": "It goes in at four forty-five, on your way,",
+     "parts": [
+      56.748
+     ]
+    },
+    {
+     "start": 58.875,
+     "end": 60.36,
+     "text": "and your other times stay put.",
+     "parts": [
+      58.875
+     ]
+    }
+   ],
+   "caps": [
+    {
+     "start": 50.4,
+     "end": 51.902,
+     "text": "Now the tart shop needs a time."
+    },
+    {
+     "start": 52.352,
+     "end": 54.086,
+     "text": "You don't have to rework the day yourself."
+    },
+    {
+     "start": 54.536,
+     "end": 56.298,
+     "text": "Just ask for it on Friday afternoon."
+    },
+    {
+     "start": 56.748,
+     "end": 58.875,
+     "text": "It goes in at four forty-five, on your way,"
+    },
+    {
+     "start": 58.875,
+     "end": 60.36,
+     "text": "and your other times stay put."
+    }
+   ]
+  },
+  {
+   "scene": 6,
+   "title": "Know what's next",
+   "start": 61.5,
+   "end": 78.5,
+   "cues": [
+    {
+     "start": 62.9,
+     "end": 64.598,
+     "text": "Now you're in Lisbon, with your phone.",
+     "parts": [
+      62.9
+     ]
+    },
+    {
+     "start": 65.048,
+     "end": 67.452,
+     "text": "Your next stop is the castle, in twenty minutes.",
+     "parts": [
+      65.048
+     ]
+    },
+    {
+     "start": 67.902,
+     "end": 69.527,
+     "text": "Tap once for walking directions.",
+     "parts": [
+      67.902
+     ]
+    },
+    {
+     "start": 69.977,
+     "end": 72.942,
+     "text": "Long ticket line? Your backup is one tap away,",
+     "parts": [
+      69.977,
+      71.628
+     ]
+    },
+    {
+     "start": 72.942,
+     "end": 74.727,
+     "text": "so you're not searching on the street.",
+     "parts": [
+      72.942
+     ]
+    },
+    {
+     "start": 75.177,
+     "end": 77.492,
+     "text": "And if you lose signal, your plan still opens.",
+     "parts": [
+      75.177
+     ]
+    }
+   ],
+   "caps": [
+    {
+     "start": 62.9,
+     "end": 64.598,
+     "text": "Now you're in Lisbon, with your phone."
+    },
+    {
+     "start": 65.048,
+     "end": 67.452,
+     "text": "Your next stop is the castle, in twenty minutes."
+    },
+    {
+     "start": 67.902,
+     "end": 69.527,
+     "text": "Tap once for walking directions."
+    },
+    {
+     "start": 69.977,
+     "end": 70.978,
+     "text": "Long ticket line?"
+    },
+    {
+     "start": 71.628,
+     "end": 72.942,
+     "text": "Your backup is one tap away,"
+    },
+    {
+     "start": 72.942,
+     "end": 74.727,
+     "text": "so you're not searching on the street."
+    },
+    {
+     "start": 75.177,
+     "end": 77.492,
+     "text": "And if you lose signal, your plan still opens."
+    }
+   ]
+  },
+  {
+   "scene": 7,
+   "title": "Try the demo",
+   "start": 78.5,
+   "end": 86.0,
+   "cues": [
+    {
+     "start": 79.05,
+     "end": 81.734,
+     "text": "This same Lisbon trip is ready to click around in.",
+     "parts": [
+      79.05
+     ]
+    },
+    {
+     "start": 82.184,
+     "end": 83.61,
+     "text": "You'll find the steps just below.",
+     "parts": [
+      82.184
+     ]
+    }
+   ],
+   "caps": [
+    {
+     "start": 79.05,
+     "end": 81.734,
+     "text": "This same Lisbon trip is ready to click around in."
+    },
+    {
+     "start": 82.184,
+     "end": 83.61,
+     "text": "You'll find the steps just below."
+    }
+   ]
+  }
+ ],
+ "end": 86.0,
+ "card": 1.6
+}

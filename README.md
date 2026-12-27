@@ -90,5 +90,6 @@ Keep the app on a private network as the setup guide shows, since it has no sign
 | Read the rules that the agent follows | [AGENTS.md](AGENTS.md), then [docs/](docs/README.md) |
 | Look at an example trip | [demo/](demo/README.md) |
 | Change the app or the commands | [web/](web/), [scripts/](scripts/) |
+| Rebuild the demo video | [video/](video/README.md) |
 
 The license is [MIT](LICENSE).

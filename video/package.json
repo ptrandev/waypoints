@@ -1,0 +1,17 @@
+{
+  "name": "waypoints-video",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Builds the Waypoints demo video from the demo trip",
+  "scripts": {
+    "build": "sh build.sh",
+    "shots": "node shots.js",
+    "sheet": "node render.js sheet"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
