@@ -22,7 +22,7 @@ npm run build --prefix video
 
 The video is `video/build/waypoints-demo.mp4`. It is 86 seconds long.
 
-The build took 2 minutes and 11 seconds on an M1 Max. The first build also downloads the voice model, about 330 MB,
+The build took about 2 minutes on an M1 Max. The first build also downloads the voice model, about 330 MB,
 and the Python packages. You need a connection each time, because the map pictures come from OpenStreetMap.
 
 The build never reads your own trips. It copies `demo/` to `video/build/trip-data/` and opens that copy.
