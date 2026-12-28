@@ -7,7 +7,7 @@ import ListIcon from '@mui/icons-material/FormatListNumbered';
 import MapIcon from '@mui/icons-material/MapOutlined';
 import DayStrip from '../components/DayStrip.jsx';
 import Disclosure from '../components/Disclosure.jsx';
-import MapPane from '../components/MapPane.jsx';
+import { MapPane } from '../components/LaterParts.jsx';
 import NearbyList from '../components/NearbyList.jsx';
 import Timeline from '../components/Timeline.jsx';
 import { longDate } from '../lib/format.js';

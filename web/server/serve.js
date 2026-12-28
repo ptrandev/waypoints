@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { readFile, realpath } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { findInside, isPublished, pathOf, sendFile } from './files.js';
+import { findInside, isPublished, pathOf, sendBytes, sendFile } from './files.js';
 import { workerSource } from './worker.js';
 
 const HEADERS = {
@@ -15,17 +15,18 @@ const HEADERS = {
   // The map tile servers ask for the site that shows their map, and need no more than that.
   'referrer-policy': 'strict-origin-when-cross-origin',
 };
-const FOR_EVER = 'public, max-age=31536000, immutable';
+// The name of an asset changes with its content, so a browser can keep it, and the best compression runs one time.
+const ASSET = { headers: { 'cache-control': 'public, max-age=31536000, immutable' }, quality: 11 };
 
 export function createApp({ app, live }) {
   const trips = join(live, 'current');
-  let worker = { release: null, source: '' };
+  let worker = { release: null, source: null };
 
   // Every publish makes a new folder, so its name says whether the worker is still right.
-  async function sendWorker(res) {
+  async function sendWorker(req, res) {
     const release = await realpath(trips);
-    if (worker.release !== release) worker = { release, source: await workerSource(app, release) };
-    res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache' }).end(worker.source);
+    if (worker.release !== release) worker = { release, source: Buffer.from(await workerSource(app, release)) };
+    await sendBytes(req, res, worker.source, '.js');
   }
 
   async function sendHealth(res) {
@@ -41,10 +42,10 @@ export function createApp({ app, live }) {
 
   async function answer(req, res, path) {
     if (path === 'healthz') return sendHealth(res);
-    if (path === 'sw.js') return sendWorker(res);
+    if (path === 'sw.js') return sendWorker(req, res);
     const file = await findFile(path);
     if (!file) return res.writeHead(404).end('Not found');
-    return sendFile(req, res, file, path.startsWith('assets/') ? { 'cache-control': FOR_EVER } : {});
+    return sendFile(req, res, file, path.startsWith('assets/') ? ASSET : {});
   }
 
   return createServer(async (req, res) => {

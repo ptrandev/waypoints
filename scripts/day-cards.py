@@ -10,13 +10,13 @@ Input:  trips/<id>/schedule.json, trips/<id>/places.json, trips/<id>/trip.json,
         and web/src/lib/categories.js (the category emoji)
 Output: trips/<id>/prep/day-cards/<date>.png  (1290 x 2796, an iPhone Pro Max screen)
         trips/<id>/prep/day-cards/README.md   (the folder index)
-        trips/<id>/maps/<date>.jpg            (860 x 640, what the phone shows with no signal)
+        trips/<id>/maps/<date>.webp           (860 x 640, what the phone shows with no signal)
         trips/<id>/SCHEDULE.md                (the readable schedule, with the leg links)
 
 How it works: the script downloads OSM map tiles, Google Fonts, and street routes (cached in the temp
 directory), draws the day as one self-contained HTML page, and screenshots the page with
-headless Chrome. It needs Chrome or Chromium, and one tool that writes JPEG: `sips` (on every Mac),
-or ImageMagick. `TRIP_CHROME` names the browser when the script does not find it.
+headless Chrome. It needs Chrome or Chromium. `TRIP_CHROME` names the browser when the script does
+not find it.
 
 The public OpenStreetMap tile server forbids bulk downloads. This script reads the few tiles of one
 picture per day, waits between them, and keeps them. Do not use it to save a whole city.
@@ -49,6 +49,7 @@ CACHE = Path(tempfile.gettempdir()) / "day-cards-cache"
 
 W, H = 430, 932
 SCALE = 3
+MAP_SCALE = 2  # the phone stores every map of the trip, so the picture must be small
 ROW_H = 33        # a stop row: the name line and the note line
 BACKUP_H = 13     # the extra line that lists the backup places
 ROW_GROW = 10     # on a short day, each row grows by at most this much
@@ -557,33 +558,20 @@ def browser():
     return found
 
 
-def write_jpeg(png, out_jpg, longest):
-    """The phone stores every day of the trip, so the picture must be small."""
-    if shutil.which("sips"):
-        command = ["sips", "-Z", str(longest), "-s", "format", "jpeg", "-s", "formatOptions", "75",
-                   str(png), "--out", str(out_jpg)]
-    else:
-        tool = shutil.which("magick") or shutil.which("convert")
-        if not tool:
-            raise SystemExit("error: install ImageMagick, so that the script can write a JPEG")
-        command = [tool, str(png), "-resize", f"{longest}x{longest}", "-quality", "75", str(out_jpg)]
-    subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
-
-
-def screenshot(page, out_png, profile, height=H):
-    """Run headless Chrome on a page. Chrome can hang after it writes the file, so poll for the
-    PNG, wait until its size stops changing, and then stop Chrome."""
-    out_png.unlink(missing_ok=True)
+def screenshot(page, picture, profile, height=H, scale=SCALE):
+    """Run headless Chrome on a page. The name of the picture sets its format: Chrome writes PNG and
+    WebP. Chrome can hang after it writes the file, so poll for the picture, wait until its size stops changing, and then stop Chrome."""
+    picture.unlink(missing_ok=True)
     process = subprocess.Popen([
         browser(), "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}",
-        f"--screenshot={out_png}", f"--window-size={W},{height}", f"--force-device-scale-factor={SCALE}",
+        f"--screenshot={picture}", f"--window-size={W},{height}", f"--force-device-scale-factor={scale}",
         "--virtual-time-budget=10000", "--hide-scrollbars", f"file://{page}",
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     try:
         deadline, last = time.time() + 90, -1
         while time.time() < deadline:
             time.sleep(1)
-            size = out_png.stat().st_size if out_png.exists() else 0
+            size = picture.stat().st_size if picture.exists() else 0
             if size and size == last:
                 return
             last = size
@@ -624,13 +612,15 @@ def render_card(ctx, day, out_png, workdir):
     screenshot(page, out_png, workdir / "chrome-profile")
 
 
-def render_map(ctx, day, out_jpg, workdir):
+def render_map(ctx, day, maps, workdir):
     stops, far, geo, bounds = day_geometry(ctx, day)
-    page, png = workdir / f"{day['date']}-map.html", workdir / f"{day['date']}-map.png"
+    page, picture = workdir / f"{day['date']}-map.html", workdir / f"{day['date']}.webp"
     view = MapView(bounds, W, MAP_ONLY_H)
     page.write_text(build_html(ctx, day, stops, far, day["legs"], view, geo, MAP_ONLY_H, map_only=True))
-    screenshot(page, png, workdir / "chrome-profile", MAP_ONLY_H)
-    write_jpeg(png, out_jpg, W * 2)
+    screenshot(page, picture, workdir / "chrome-profile", MAP_ONLY_H, MAP_SCALE)
+    shutil.copyfile(picture, maps / picture.name)
+    # Version 2.0.0 drew a JPEG. With both, the phones download the day two times.
+    (maps / f"{day['date']}.jpg").unlink(missing_ok=True)
 
 
 def write_readme(cards, trip_id, days):
@@ -684,7 +674,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="day-cards-") as tmp:
         for day in days:
             print(f"Rendering {day['date']} ...", flush=True)
-            render_map(ctx, day, maps / f"{day['date']}.jpg", Path(tmp))
+            render_map(ctx, day, maps, Path(tmp))
             if not maps_only:
                 cards.mkdir(parents=True, exist_ok=True)
                 render_card(ctx, day, cards / f"{day['date']}.png", Path(tmp))

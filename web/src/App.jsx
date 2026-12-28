@@ -1,5 +1,6 @@
 // App.jsx — the shell. A top bar, and one of three views over the same trip files.
 
+import { useEffect } from 'react';
 import {
   Alert, Box, Button, CircularProgress, CssBaseline, Snackbar, Stack, ThemeProvider, Typography, useMediaQuery,
 } from '@mui/material';
@@ -63,8 +64,11 @@ function Shell({ themeMode, onThemeMode }) {
   );
 }
 
-export default function App() {
+// `onFirstScreen` starts the downloads that must not slow the first screen.
+export default function App({ onFirstScreen }) {
   const { status, error, reload } = useTrip();
+  const settled = status !== 'loading';
+  useEffect(() => { if (settled) onFirstScreen?.(); }, [settled, onFirstScreen]);
   const [themeMode, setThemeMode] = useThemeMode();
   const theme = useAppTheme(themeMode);
   return (

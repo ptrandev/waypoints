@@ -103,6 +103,17 @@ describe('the page', () => {
   });
 });
 
+it('an update asks the server about each file, and does not force a new download', async () => {
+  const asked = [];
+  cache.addAll = async requests => { asked.push(...requests); };
+  self.skipWaiting = async () => {};
+  let work;
+  listeners.install({ waitUntil: promise => { work = promise; } });
+  await work;
+  expect(asked.length).toBeGreaterThan(0);
+  expect(new Set(asked.map(request => request.cache))).toEqual(new Set(['no-cache']));
+});
+
 it('leaves other sites and changes alone', () => {
   expect(respond('/tile.png', { origin: 'https://tiles.test' })).toBeUndefined();
   expect(respond(FILE, { method: 'POST' })).toBeUndefined();

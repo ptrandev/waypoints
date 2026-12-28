@@ -18,7 +18,7 @@ except the steps marked **You**.
 | --- | --- |
 | Part 1 | Git, Python 3.9 or later, Node 22 or later, and an AI agent such as Claude Code |
 | Part 2 | An always-on machine with Docker and a [Tailscale](https://tailscale.com) account |
-| Offline map pictures | Chrome or Chromium, plus ImageMagick on Linux |
+| Offline map pictures | Chrome or Chromium |
 
 ## Part 1: your computer
 

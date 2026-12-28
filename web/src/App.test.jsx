@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import App from './App.jsx';
+import { TripProvider } from './store/TripContext.jsx';
 import { makeFiles, openApp, serve, setScreen } from './test-utils.jsx';
 
 // Leaflet needs a real layout. The map gets its own check in a browser.
@@ -483,6 +485,28 @@ describe('The shell', () => {
     act(() => { window.dispatchEvent(new Event('online')); });
     await waitFor(() => expect(fetch).toHaveBeenCalled());
     expect(screen.getByText('Arrive and eat')).toBeInTheDocument();
+  });
+
+  it('starts the later downloads one time, after the trip is on screen', async () => {
+    serve(files);
+    window.history.replaceState(null, '', '/?trip=test-trip&view=plan');
+    const later = vi.fn();
+    render(<TripProvider><App onFirstScreen={later} /></TripProvider>);
+    expect(later).not.toHaveBeenCalled();
+    await screen.findByText('Arrive and eat');
+    act(() => { window.dispatchEvent(new Event('online')); });
+    expect(later).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the older map picture when there is no new one, and none when both are missing', async () => {
+    serve(files);
+    openApp(`?trip=test-trip&view=go${BISTRO_TIME}`);
+    const picture = () => screen.queryByRole('img', { name: /Map of the route/ });
+    await waitFor(() => expect(picture()).toHaveAttribute('src', './trips/test-trip/maps/2026-10-09.webp'));
+    fireEvent.error(picture());
+    expect(picture()).toHaveAttribute('src', './trips/test-trip/maps/2026-10-09.jpg');
+    fireEvent.error(picture());
+    expect(picture()).toBeNull();
   });
 
   it('says how to start when there is no trip yet', async () => {

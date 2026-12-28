@@ -105,8 +105,10 @@ class Guard(unittest.TestCase):
         self.assertEqual("", self.check())
 
     def test_a_photo_with_a_place_in_it(self):
-        head = b"\xff\xd8\xff\xe1\0\0Exif\0\0II*\0"
-        for name, tag, found in (("home.jpg", b"\x25\x88\x04\0", True), ("map.jpg", b"\x12\x01\x03\0", False)):
+        jpg, webp, png = b"\xff\xd8\xff\xe1\0\0Exif\0\0II*\0", b"RIFF\0\0\0\0WEBPEXIF\0\0\0\0II*\0", b"\x89PNG\0\0\0\0eXIfII*\0"
+        place, other = b"\x25\x88\x04\0", b"\x12\x01\x03\0"
+        for name, head, tag, found in (("home.jpg", jpg, place, True), ("map.jpg", jpg, other, False), ("home.webp", webp, place, True),
+                                       ("map.webp", webp, other, False), ("home.png", png, place, True)):
             (self.root / name).write_bytes(head + tag + bytes(20))
             git(self.root, "add", name)
             self.assertEqual(found, f"{name}: the photo says where" in self.check())

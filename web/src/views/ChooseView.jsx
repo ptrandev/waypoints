@@ -7,7 +7,7 @@ import {
 } from '@mui/material';
 import AreaPicker from '../components/AreaPicker.jsx';
 import CandidateList from '../components/CandidateList.jsx';
-import MapPane from '../components/MapPane.jsx';
+import { MapPane } from '../components/LaterParts.jsx';
 import { byCategory } from '../lib/categories.js';
 import { AREA_CAP, areaGroups, areaOf } from '../lib/tripModel.js';
 import { CAN_EDIT } from '../lib/tripData.js';
