@@ -1,6 +1,6 @@
 [
   "^trips\\.json$",
   "^[a-z0-9-]+/(trip|places|schedule)\\.json$",
-  "^[a-z0-9-]+/maps/\\d{4}-\\d{2}-\\d{2}\\.jpg$",
+  "^[a-z0-9-]+/maps/\\d{4}-\\d{2}-\\d{2}\\.(webp|jpg)$",
   "^[a-z0-9-]+/research/.+\\.md$"
 ]

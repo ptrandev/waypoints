@@ -123,7 +123,7 @@ Other writers can change the same data: the user, the app, or an agent on anothe
 | `python3 -m unittest discover -s scripts` | Top of the repo | The scripts |
 | `python3 scripts/lint-notes.py --kit` | Top of the repo | The guides, the skills, and the demo |
 | `python3 scripts/check-public.py --all` | Top of the repo | That nothing private is in this repo |
-| `npm test` | `web/` | The app, both servers, and the offline copy |
+| `npm test` | `web/` | The app, both servers, the offline copy, and the size of the first script |
 | `fallow`, when it is installed | `web/` | Dead code, duplication, and complexity |
 
 GitHub runs the same checks on each push. It does not know the user's names, so the hooks on this machine

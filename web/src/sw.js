@@ -15,7 +15,8 @@ const urlOf = path => new URL(path, self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll([...CORE, './'].map(path => new Request(urlOf(path), { cache: 'reload' })));
+    // `no-cache` asks the server if each file changed, so an update downloads only the files that did.
+    await cache.addAll([...CORE, './'].map(path => new Request(urlOf(path), { cache: 'no-cache' })));
     await self.skipWaiting();
   })());
 });
@@ -41,7 +42,7 @@ async function saveNotes() {
   const kept = new Set((await cache.keys()).map(request => request.url));
   const missing = [...wanted].filter(([key]) => !kept.has(key));
   const saveOne = async ([key, url]) => {
-    const response = await fetch(url, { cache: 'reload' });
+    const response = await fetch(url, { cache: 'no-cache' });
     if (!isRealFile(response)) return;
     await cache.delete(url, { ignoreSearch: true });
     await cache.put(key, response);

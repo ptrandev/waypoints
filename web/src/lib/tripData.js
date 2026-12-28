@@ -41,8 +41,9 @@ export async function fetchResearch(tripId, path) {
   return res.text();
 }
 
-export function mapPictureUrl(tripId, date) {
-  return `./trips/${tripId}/maps/${date}.jpg`;
+// The picture of a day, best first. A trip that was drawn before version 2.0.1 holds a JPEG.
+export function mapPictureUrls(tripId, date) {
+  return ['webp', 'jpg'].map(type => `./trips/${tripId}/maps/${date}.${type}`);
 }
 
 async function post(url, body) {

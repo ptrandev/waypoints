@@ -15,8 +15,8 @@ import { directionsUrl, searchLinks } from '../lib/links.js';
 import { areaOf, cityOf } from '../lib/tripModel.js';
 import { useTrip } from '../store/TripContext.jsx';
 import DecisionButtons from './DecisionButtons.jsx';
+import { ResearchDialog } from './LaterParts.jsx';
 import PlaceFacts from './PlaceFacts.jsx';
-import ResearchDialog from './ResearchDialog.jsx';
 
 const VERDICTS = { again: 'Go again', fine: 'Glad we went once', skip: 'Skip it', missed: 'Planned, but missed' };
 

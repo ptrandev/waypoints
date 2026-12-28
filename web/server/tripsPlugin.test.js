@@ -10,7 +10,7 @@ import { tripFiles } from './tripsPlugin.js';
 describe('what the published copy may hold', () => {
   it.each([
     'trips.json', 'lisbon-2027/trip.json', 'lisbon-2027/places.json', 'lisbon-2027/schedule.json',
-    'lisbon-2027/maps/2027-04-09.jpg', 'lisbon-2027/research/lisbon/food/bakeries.md',
+    'lisbon-2027/maps/2027-04-09.webp', 'lisbon-2027/maps/2027-04-09.jpg', 'lisbon-2027/research/lisbon/food/bakeries.md',
   ])('publishes %s', path => expect(isPublished(path)).toBe(true));
 
   it.each([

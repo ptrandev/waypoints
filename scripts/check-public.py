@@ -40,8 +40,9 @@ PATTERNS = {
     "a home folder path": re.compile(r"/Users/(?!you\b|name\b)\w|/home/(?!you\b|name\b|node\b)\w|[A-Z]:\\Users\\\w"),
     "the address of a private network": re.compile(r"\b[\w-]+\.tail[0-9a-f]{4,}\.ts\.net\b", re.I),
 }
-# In the EXIF block of a photo, tag 0x8825 points at the place.
-GPS_TAG = re.compile(rb"Exif\0\0.{0,65536}?(?:\x88\x25\x00\x04|\x25\x88\x04\x00)", re.S)
+# In the EXIF block of a photo, tag 0x8825 points at the place. JPEG, WebP, and PNG each name the block in
+# their own way.
+GPS_TAG = re.compile(rb"(?:Exif\0\0|EXIF|eXIf).{0,65536}?(?:\x88\x25\x00\x04|\x25\x88\x04\x00)", re.S)
 
 
 def git(*args):

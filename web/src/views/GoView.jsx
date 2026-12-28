@@ -13,7 +13,7 @@ import { useNow } from '../hooks/useNow.js';
 import { nextStopIndex, tripPhase, untilLabel } from '../lib/clock.js';
 import { longDate } from '../lib/format.js';
 import { directionsUrl } from '../lib/links.js';
-import { mapPictureUrl } from '../lib/tripData.js';
+import { mapPictureUrls } from '../lib/tripData.js';
 import { MODES } from '../lib/travel.js';
 import { cityOf, nearby } from '../lib/tripModel.js';
 import { useTrip } from '../store/TripContext.jsx';
@@ -118,16 +118,20 @@ function legNoteTo(day, index) {
 }
 
 function MapPicture({ tripId, day }) {
-  const [missing, setMissing] = useState(false);
-  useEffect(() => setMissing(false), [tripId, day.date]);
-  if (missing) return null;
+  const [misses, setMisses] = useState(0);
+  const url = mapPictureUrls(tripId, day.date)[misses];
+  if (!url) return null;
   return (
     <Box
       component="img"
-      src={mapPictureUrl(tripId, day.date)}
+      src={url}
+      width={860}
+      height={640}
+      loading="lazy"
+      decoding="async"
       alt={`Map of the route on ${longDate(day.date)}`}
-      onError={() => setMissing(true)}
-      sx={{ width: '100%', display: 'block', borderRadius: 3, border: 1, borderColor: 'divider' }}
+      onError={() => setMisses(misses + 1)}
+      sx={{ width: '100%', height: 'auto', display: 'block', borderRadius: 3, border: 1, borderColor: 'divider' }}
     />
   );
 }
@@ -177,7 +181,7 @@ function DayBody({ day, now }) {
         <Timeline day={day} current={index} fadePast={today} onOpen={pick} />
       </Box>
       <Nearby key={stop.ref} rows={around} onOpen={openPlace} />
-      <MapPicture tripId={tripId} day={day} />
+      <MapPicture key={`${tripId} ${day.date}`} tripId={tripId} day={day} />
     </>
   );
 }

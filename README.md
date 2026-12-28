@@ -19,7 +19,7 @@ npm run dev
 
 Open `http://localhost:8000` to see a three-day Lisbon trip for two invented travelers.
 
-![The Plan view: the stops of one day in Lisbon, beside a map with the walking route](docs/images/plan.jpg)
+![The Plan view: the stops of one day in Lisbon, beside a map with the walking route](docs/images/plan.webp)
 
 ## Plan your own trip
 
@@ -39,12 +39,12 @@ Click a stop to see its hours, how to book, where else you could go, and the res
 
 Open Choose to compare places in one area. When you click Keep or Cut, the app updates your files right away.
 
-![The Choose view: places in one area by category, with the distance from the route and Keep and Cut buttons](docs/images/choose.png)
+![The Choose view: places in one area by category, with the distance from the route and Keep and Cut buttons](docs/images/choose.webp)
 
 When you're out, open Go to see what's next and get directions. If the place is full, you'll see where else to go.
 Go works without a signal. The phone app is read-only, so tell your agent when you want to change the plan.
 
-<img src="docs/images/go.png" width="300" alt="The Go view on a phone: the next stop at 11:00, a Directions button, and the fallbacks">
+<img src="docs/images/go.webp" width="300" alt="The Go view on a phone: the next stop at 11:00, a Directions button, and the fallbacks">
 
 ## What to type in the chat
 

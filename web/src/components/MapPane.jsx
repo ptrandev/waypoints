@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import '../styles/map.css';
 import { Box, useTheme } from '@mui/material';
 import { hasPin, withoutFarPoints } from '../lib/geo.js';
 import { MODES } from '../lib/travel.js';

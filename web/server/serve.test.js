@@ -4,6 +4,7 @@ import { chmod, copyFile, mkdir, mkdtemp, rename, rm, symlink, writeFile } from 
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { brotliDecompressSync, gunzipSync } from 'node:zlib';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from './serve.js';
 
@@ -13,9 +14,12 @@ let server;
 function ask(path, { method = 'GET', headers = {} } = {}) {
   return new Promise((done, fail) => {
     const req = request({ host: '127.0.0.1', port: server.address().port, path, method, headers, agent: false, timeout: 1000 }, res => {
-      let body = '';
-      res.on('data', chunk => { body += chunk; });
-      res.on('end', () => done({ status: res.statusCode, headers: res.headers, body }));
+      const chunks = [];
+      res.on('data', chunk => { chunks.push(chunk); });
+      res.on('end', () => {
+        const bytes = Buffer.concat(chunks);
+        done({ status: res.statusCode, headers: res.headers, body: bytes.toString(), bytes });
+      });
       res.on('error', fail);
     });
     req.on('timeout', () => req.destroy(new Error('no answer')));
@@ -87,8 +91,47 @@ describe('after a publish', () => {
     expect(first.headers['cache-control']).toBe('no-cache');
     const again = await ask('/trips/t/trip.json', { headers: { 'if-none-match': first.headers.etag } });
     expect(again).toMatchObject({ status: 304, body: '' });
-    await publish('2');
-    expect((await ask('/trips/t/trip.json', { headers: { 'if-none-match': first.headers.etag } })).status).toBe(200);
+  });
+
+  it('sends only what a publish changed', async () => {
+    const paths = ['/trips/t/trip.json', '/trips/t/research/food/bakeries.md'];
+    const tags = await Promise.all(paths.map(async path => (await ask(path)).headers.etag));
+    await publish('2', 'Go late.');
+    const again = await Promise.all(paths.map((path, i) => ask(path, { headers: { 'if-none-match': tags[i] } })));
+    expect(again.map(({ status }) => status)).toEqual([304, 200]);
+  });
+
+  describe('compression', () => {
+    const LONG = 'Go early, before the queue. '.repeat(200);
+    const NOTE = '/trips/t/research/food/bakeries.md';
+    const askFor = (path, encoding, more) => ask(path, { headers: { 'accept-encoding': encoding, ...more } });
+    beforeEach(() => publish('2', LONG));
+
+    it.each([
+      ['gzip, deflate, br, zstd', 'br', brotliDecompressSync], ['gzip', 'gzip', gunzipSync],
+      ['br;q=0, gzip;q=0.5', 'gzip', gunzipSync], ['identity', undefined, bytes => bytes],
+    ])('answers "%s" with %s', async (accepted, encoding, unpack) => {
+      const { headers, bytes } = await askFor(NOTE, accepted);
+      expect(headers['content-encoding']).toBe(encoding);
+      expect(headers.vary).toBe('accept-encoding');
+      expect(Number(headers['content-length'])).toBe(bytes.length);
+      expect(unpack(bytes).toString()).toBe(LONG);
+      if (encoding) expect(bytes.length).toBeLessThan(LONG.length / 10);
+    });
+
+    it('gives each encoding its own tag, and knows it when a proxy made it weak', async () => {
+      const [br, gzip] = await Promise.all(['br', 'gzip'].map(encoding => askFor(NOTE, encoding)));
+      expect(br.headers.etag).not.toBe(gzip.headers.etag);
+      expect((await askFor(NOTE, 'br', { 'if-none-match': `W/${br.headers.etag}` })).status).toBe(304);
+    });
+
+    it('packs the worker and a new script, and leaves a picture and a small file as they are', async () => {
+      await write({ 'app/assets/big-3c4d.js': LONG, 'live/releases/2/t/maps/2027-04-09.webp': LONG });
+      for (const path of ['/sw.js', '/assets/big-3c4d.js']) expect((await askFor(path, 'br')).headers['content-encoding']).toBe('br');
+      const picture = await askFor('/trips/t/maps/2027-04-09.webp', 'br');
+      expect(picture.headers).toMatchObject({ 'content-type': 'image/webp' });
+      for (const { headers } of [picture, await askFor('/trips/t/trip.json', 'br')]) expect(headers['content-encoding']).toBeUndefined();
+    });
   });
 
   it('answers a HEAD request with no body', async () => {
