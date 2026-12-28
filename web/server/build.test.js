@@ -1,22 +1,27 @@
 // @vitest-environment node
 // What a phone downloads before the first screen. A new import can bring a large library back into
 // the first script, and no other test sees that.
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { brotliCompressSync } from 'node:zlib';
 import { build } from 'vite';
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 const FIRST_SCREEN_KB = 130;
 
 let chunks;
+let outDir;
 beforeAll(async () => {
   const root = join(import.meta.dirname, '..');
+  outDir = await mkdtemp(join(tmpdir(), 'build-'));
   // The test run sets this to `test`, and React then ships its large development copy.
   vi.stubEnv('NODE_ENV', 'production');
-  const { output } = await build({ root, configFile: join(root, 'vite.config.js'), logLevel: 'silent', build: { write: false } });
+  const { output } = await build({ root, configFile: join(root, 'vite.config.js'), logLevel: 'silent', build: { outDir, emptyOutDir: true } });
   vi.unstubAllEnvs();
   chunks = output.filter(file => file.type === 'chunk');
 }, 60_000);
+afterAll(() => rm(outDir, { recursive: true }));
 
 const holds = (chunk, library) => chunk.moduleIds.some(id => id.includes(`/node_modules/${library}/`));
 
